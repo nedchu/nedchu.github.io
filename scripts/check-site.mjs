@@ -69,6 +69,18 @@ function hasOpenPublicationPanel(html) {
   return /\baria-expanded\s*=\s*(?:"true"|'true'|true)(?:\s|>)/i.test(html);
 }
 
+function hasHeadingIcon(html, heading, iconClass) {
+  const headingIndex = html.indexOf(heading);
+  if (headingIndex < 0) return false;
+
+  const start = html.lastIndexOf("<h2", headingIndex);
+  const end = html.indexOf("</h2>", headingIndex);
+  if (start < 0 || end < 0) return false;
+
+  const headingHtml = html.slice(start, end);
+  return headingHtml.includes("heading-icon") && headingHtml.includes(iconClass);
+}
+
 function verifyInternalLinks() {
   for (const file of htmlFiles(output)) {
     const html = readFileSync(file, "utf8");
@@ -350,8 +362,8 @@ try {
     failures.push("Chinese homepage still renders selected publications");
   }
   if (
-    !zhHome.includes("lucide-user-round") ||
-    !zhHome.includes("lucide-layers")
+    !hasHeadingIcon(zhHome, "简介", "lucide-user-round") ||
+    !hasHeadingIcon(zhHome, "其他", "lucide-layers")
   ) {
     failures.push("Chinese homepage heading icons are missing");
   }
@@ -382,8 +394,8 @@ try {
     failures.push("English homepage still renders selected publications");
   }
   if (
-    !enHome.includes("lucide-user-round") ||
-    !enHome.includes("lucide-layers")
+    !hasHeadingIcon(enHome, "Biography", "lucide-user-round") ||
+    !hasHeadingIcon(enHome, "Misc", "lucide-layers")
   ) {
     failures.push("English homepage heading icons are missing");
   }
