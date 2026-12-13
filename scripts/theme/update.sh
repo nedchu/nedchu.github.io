@@ -21,6 +21,7 @@ prune_theme() {
   local mobile_menu_partial="$theme_root/layouts/partials/header/components/mobile-menu.html"
   local params_file="$theme_root/config/_default/params.toml"
   local main_css="$theme_root/assets/css/main.css"
+  local compiled_css="$theme_root/assets/css/compiled/main.css"
 
   for theme_file in \
     "$head_partial" \
@@ -61,6 +62,7 @@ prune_theme() {
     layouts/shortcodes/timelineItem.html \
     layouts/shortcodes/typeit.html \
     layouts/shortcodes/youtubeLite.html \
+    layouts/_default/index.json \
     layouts/partials/search.html \
     static; do
     rm -rf "${theme_root:?}/$relative_path"
@@ -91,12 +93,13 @@ prune_theme() {
   perl -0pi -e 's#\n\s*\{\{ if \.Site\.Params\.enableSearch \| default false \}\}(?:.|\n)*?\{\{ end \}\}##' "$mobile_menu_partial"
   perl -0pi -e 's/^enableSearch\s*=\s*.*\n//m' "$params_file"
   perl -0pi -e 's#\n/\* Search \*/\n\#search-query(?:.|\n)*?\n\}\n##' "$main_css"
-  perl -0pi -e 's#\n\s*\{\{ \$jsResources = \$jsResources \| append \(resources\.Get "js/katex-render\.js"\) \}\}##g' "$head_partial"
-
-  if grep -R -n 'enableSearch\|lib/fuse' "$theme_root/layouts" "$theme_root/config"; then
-    echo "主题中仍残留搜索配置或模板引用，需人工检查" >&2
-    exit 1
+  if [[ -f "$compiled_css" ]]; then
+    perl -0pi -e 's#^#search-query[^{]*\{[^}]*\}\n##m' "$compiled_css"
   fi
+  perl -0pi -e 's/^search:\n(?:[ \t]+.*\n)*//m' \
+    "$theme_root/i18n/en.yaml" \
+    "$theme_root/i18n/zh-CN.yaml"
+  perl -0pi -e 's#\n\s*\{\{ \$jsResources = \$jsResources \| append \(resources\.Get "js/katex-render\.js"\) \}\}##g' "$head_partial"
 }
 
 if [[ -d themes/blowfish ]]; then

@@ -4585,9 +4585,6 @@ button, [role="button"] {
   height: 5rem;
   width: 5rem;
 }
-#search-query::-webkit-search-cancel-button, #search-query::-webkit-search-decoration, #search-query::-webkit-search-results-button, #search-query::-webkit-search-results-decoration {
-  display: none;
-}
 .prose blockquote:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
   border-right-style: var(--tw-border-style);
   border-right-width: 4px;

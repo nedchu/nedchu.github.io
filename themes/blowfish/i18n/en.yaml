@@ -70,11 +70,6 @@ nav:
   skip_to_main: "Skip to main content"
   toggle_submenu: "Toggle submenu"
 
-search:
-  open_button_title: "Search (/ or ⌘K)"
-  close_button_title: "Close (Esc)"
-  input_placeholder: "Search"
-
 sharing:
   email: "Send via email"
   facebook: "Share on Facebook"
