@@ -101,6 +101,18 @@ function verifyInternalLinks() {
 }
 
 try {
+  const themeOverrides = spawnSync(
+    process.execPath,
+    ["scripts/theme/check.mjs"],
+    {
+      cwd: root,
+      stdio: "inherit",
+    },
+  );
+  if (themeOverrides.status !== 0) {
+    throw new Error("theme override check failed");
+  }
+
   const build = spawnSync(
     "hugo",
     ["--minify", "--destination", output, "--printPathWarnings"],
@@ -181,9 +193,17 @@ try {
     const entries = JSON.parse(readFileSync(join(output, indexFile), "utf8"));
     if (
       !entries.length ||
-      entries.some((entry) => !["page", "publication"].includes(entry.type))
+      entries.some(
+        (entry) =>
+          !["page", "publication", "publication-entry"].includes(entry.type),
+      )
     ) {
       failures.push(`${indexFile} contains unexpected entries`);
+    }
+    if (
+      entries.filter((entry) => entry.type === "publication-entry").length !== 7
+    ) {
+      failures.push(`${indexFile} does not index all 7 publications`);
     }
   }
 
@@ -329,6 +349,12 @@ try {
   if (zhHome.includes("代表性论文") || zhHome.includes("pub-mini-item")) {
     failures.push("Chinese homepage still renders selected publications");
   }
+  if (
+    !zhHome.includes("lucide-user-round") ||
+    !zhHome.includes("lucide-layers")
+  ) {
+    failures.push("Chinese homepage heading icons are missing");
+  }
   if (!zhHome.includes("论文请见") || !zhHome.includes(">Papers</a>")) {
     failures.push("Chinese homepage is missing the all-publications link");
   }
@@ -354,6 +380,12 @@ try {
   }
   if (enHome.includes("Selected Publications") || enHome.includes("pub-mini-item")) {
     failures.push("English homepage still renders selected publications");
+  }
+  if (
+    !enHome.includes("lucide-user-round") ||
+    !enHome.includes("lucide-layers")
+  ) {
+    failures.push("English homepage heading icons are missing");
   }
   if (
     !enHome.includes("See the") ||

@@ -1,4 +1,4 @@
-# 论文数据源：列表页、首页 Selected Publications、Cite 的 BibTeX 都从这里读。
+# 论文数据源：列表页与 Cite 的 BibTeX 都从这里读。
 # 详情页已删除（2026-12-12），旧 URL /publication/<key>/ 由
 # content/publication/_index.md 的 aliases 跳到列表页。
 # key 同时用作 BibTeX 的 citation key，与旧 URL 的最后一段保持一致。
@@ -27,7 +27,6 @@
   code: "https://github.com/antgroup/vsag"
   slides: ""
   video: ""
-  featured: true
   weight: 1
   summary: "Open-source graph-based ANNS for production: cache-friendly prefetching, rebuild-free parameter tuning, and hardware-aware distance computation; up to 4x faster than HNSWlib at equal accuracy."
   abstract:
@@ -62,7 +61,6 @@
   code: ""
   slides: ""
   video: ""
-  featured: true
   weight: 2
   summary: "Finds bicliques whose vertices are maximally similar, with Mosib's exact search, three graph-reduction rules, and a MinHash partition for the global variant."
   abstract:
@@ -98,7 +96,6 @@
   code: "https://github.com/nedchu/mags-release"
   slides: ""
   video: ""
-  featured: true
   weight: 3
   summary: "Compresses a graph into a compact summary while keeping construction cheap, optimizing summary size and build cost jointly."
   abstract:
@@ -136,7 +133,6 @@
   code: ""
   slides: ""
   video: ""
-  featured: true
   weight: 4
   summary: "Discovers the best k for core decomposition and maintains it as the graph changes, avoiding a full recomputation on every update."
   abstract:
@@ -171,7 +167,6 @@
   code: "https://github.com/mao-qiu/countering"
   slides: ""
   video: ""
-  featured: false
   weight: 5
   summary: "Introduces vertex countering to model how vertices compete for influence, then builds a seed-selection algorithm on it for influence maximization."
   abstract:
@@ -207,7 +202,6 @@
   code: ""
   slides: "https://docs.google.com/presentation/d/1CEB6MtuJJFjL7Ae34qzPttvFPOSUafvx/edit?usp=sharing&ouid=107357178732294610487&rtpof=true&sd=true"
   video: "https://drive.google.com/file/d/1_V_AJdRO1JrWIOJNFWiZw3mYfueMikC8/view?usp=sharing"
-  featured: true
   weight: 6
   summary: "Parallel algorithms for building the hierarchical core decomposition and for subgraph search on top of it, both designed for large graphs."
   abstract:
@@ -241,7 +235,6 @@
   code: ""
   slides: "https://docs.google.com/presentation/d/1m_gMVFTcHSY15ulR12di1TeVFiaygLoT/edit?usp=sharing&ouid=107357178732294610487&rtpof=true&sd=true"
   video: "https://drive.google.com/file/d/1HSv4qgL70WyJT30u9BzGiqpyer4l5rV0/view?usp=sharing"
-  featured: true
   weight: 7
   summary: "Gives a time- and space-optimal algorithm for finding the best k, so core decomposition no longer depends on a user-chosen parameter."
   abstract:

@@ -1,0 +1,14 @@
+{
+  "overrides": [
+    {
+      "source": "layouts/partials/header/basic.html",
+      "override": "layouts/partials/header/basic.html",
+      "sha256": "7db61178a998e92fdaaf6dfad17ccbe340b0e0a34d84c1d2cabb52be8c246b4d"
+    },
+    {
+      "source": "layouts/partials/header/components/translations.html",
+      "override": "layouts/partials/header/components/translations.html",
+      "sha256": "59c1b20050110064ce52ba8b62840b382e8a2152723340f8a0d69d3ea637e03a"
+    }
+  ]
+}
