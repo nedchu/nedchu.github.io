@@ -215,23 +215,15 @@ html.dark .pub-toggle {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.24); /* 非 token：深色模式胶囊阴影 */
 }
 
-html.dark .pub-actions > a:hover {
+html.dark .pub-actions > a:hover,
+html.dark .pub-toggle:hover {
   background: rgb(var(--color-neutral-600));
 }
 
 .pub-toggle {
   appearance: none;
-  background: rgba(var(--color-primary-600), 0.12);
   cursor: pointer;
   user-select: none;
-}
-
-html.dark .pub-toggle {
-  background: rgba(var(--color-primary-400), 0.16);
-}
-
-html.dark .pub-toggle:hover {
-  background: rgba(var(--color-primary-400), 0.26);
 }
 
 .pub-toggle::after {
