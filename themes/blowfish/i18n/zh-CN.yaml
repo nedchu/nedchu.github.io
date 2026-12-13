@@ -64,11 +64,6 @@ nav:
   scroll_to_top_title: "返回顶部"
   skip_to_main: "跳过正文"
 
-search:
-  open_button_title: "搜索 (/)"
-  close_button_title: "关闭 (Esc)"
-  input_placeholder: "搜索"
-
 sharing:
   email: "通过电子邮件发送"
   facebook: "分享到 Facebook"

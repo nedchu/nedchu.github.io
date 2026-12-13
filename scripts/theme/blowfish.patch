@@ -28,33 +28,6 @@
    {{- partial "head.html" . -}}
    {{- partialCached "init.html" . -}}
  
---- a/layouts/partials/search.html
-+++ b/layouts/partials/search.html
-@@ -9,7 +9,7 @@
-     id="search-modal"
-     class="flex flex-col w-full max-w-3xl min-h-0 mx-auto border rounded-md shadow-lg top-20 border-neutral-200 bg-neutral dark:border-neutral-700 dark:bg-neutral-800">
-     <header class="relative z-10 flex items-center justify-between flex-none px-2">
--      <form class="flex items-center flex-auto min-w-0">
-+      <form role="search" class="flex items-center flex-auto min-w-0">
-         <div class="flex items-center justify-center w-8 h-8 text-neutral-400">
-           {{ partial "icon.html" "search" }}
-         </div>
-@@ -23,13 +23,14 @@
-       </form>
-       <button
-         id="close-search-button"
-+        type="button"
-         class="flex items-center justify-center w-8 h-8 text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-         title="{{ i18n "search.close_button_title" }}">
-         {{ partial "icon.html" "xmark" }}
-       </button>
-     </header>
-     <section class="flex-auto px-2 overflow-auto">
--      <ul id="search-results">
-+      <ul id="search-results" aria-live="polite">
-         <!-- <li class="mb-2">
-           <a class="flex items-center px-3 py-2 rounded-md appearance-none bg-neutral-100 dark:bg-neutral-700 focus:bg-primary-100 hover:bg-primary-100 dark:hover:bg-primary-900 dark:focus:bg-primary-900 focus:outline-dotted focus:outline-transparent focus:outline-2" href="${value.item.permalink}" tabindex="0">
-             <div class="grow">
 --- a/layouts/partials/vendor.html
 +++ b/layouts/partials/vendor.html
 @@ -1,119 +1,3 @@

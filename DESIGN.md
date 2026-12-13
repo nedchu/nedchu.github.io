@@ -137,7 +137,7 @@ Homepage section headings are one step smaller than article body headings: `1.4r
 
 ## Layout
 
-Homepage content uses one centred column, max width `56rem` — about 95 characters at the 16px body size, which is where the homepage prose actually measures. Homepage blocks sit `2.5rem` apart, and headings inside a block sit `2rem` apart; the biography and misc blocks use the same two values. The publications page uses a slightly narrower `54rem` column so long author lists remain scannable without making the archive feel like a card grid. Its year separators sit `2rem` apart and closed publication records use `0.8rem` of vertical padding, keeping the page dense without removing breathing room.
+Homepage content uses one centred column, max width `56rem` — about 95 characters at the 16px body size, which is where the homepage prose actually measures. Homepage blocks sit `2.5rem` apart, and headings inside a block sit `2rem` apart; the biography and misc blocks use the same two values. The publications page uses a slightly narrower `54rem` column so long author lists remain scannable without making the archive feel like a card grid. Year groups sit `1.75rem` apart, closed publication records use `0.875rem` of vertical padding, and the action row takes a distinct `0.45rem` step below the venue, so each paper reads as a separate record with clear breathing room.
 
 Misc is ordinary prose in the same reading column as the biography. It uses two short paragraphs so the teaching history, competition background, and personal hobbies read as one human note rather than a CV table.
 
@@ -155,7 +155,7 @@ Pills (`999px`) are used by the hero portrait, publication action chips, and the
 
 ## Motion & Micro-interaction
 
-Short and functional. Links gain an underline, the Cite label flips to `Copied` for 1.5s, and everything else is static — the hero does not animate on load. No entrance animations, no parallax.
+Short and functional. Links gain an underline, and the Cite action fills with the primary accent, adds a check mark, and flips to `Copied` for 1.5s. Everything else is static — the hero does not animate on load. No entrance animations, no parallax.
 
 The scale is deliberately short: `3.5 / 2.25` for the serif name, `1.125` for the hero role line, `1.4` for section headings, `1.125 / 1.4` for publication titles, then `1 / 0.9 / 0.85 / 0.8` for body, small, meta and caption. Intermediate sizes were removed rather than tolerated — `0.875`, `0.8125`, `0.95` and `0.78` all used to exist and were indistinguishable at reading distance.
 
@@ -172,10 +172,10 @@ First person, factual, past tense for shipped work. Sentences name the technique
 - **Inline crest** (`org--crest`) — the university crests in the biography run inline at `1.5em` height, width following the original aspect ratio, so a tall shield and a round seal share one optical height. They have no background or border because a plate at text size would read as a button.
 - **Hero** — a two-column band: a 200px circular portrait with a primary ring on the left; the language's name (Newsreader 500, or Noto Serif SC for Chinese, `3.5rem`), role line, and social links on the right. Below `640px` it stacks, portrait first.
 - **Publication year navigation** (`pub-year-nav`) — a compact row of year links directly below the publications-page heading. It links to the matching year groups in the archive.
-- **Publication entry** (`pub-entry`) — a single-column, archive-style record separated by hairlines. A closed record reads as linked title, author list, venue, then a dense action-chip row led by BibTeX and the abstract. Titles and authors use the `text.ink` hierarchy; the venue line uses regular-weight `text.muted`, and resource labels stay lowercase and identical across both languages so the paper identity scans first.
+- **Publication entry** (`pub-entry`) — a single-column, archive-style record separated by hairlines. A closed record reads as linked title, author list, venue, then a clearly separated action-chip row led by BibTeX and the abstract. Titles and authors use the `text.ink` hierarchy; the venue line uses regular-weight `text.muted`, and resource labels stay lowercase and identical across both languages so the paper identity scans first.
 - **Publication disclosure** (`pub-toggle` / `pub-panel`) — the BibTeX and abstract labels stay in their original places in the action row. Both editions show the paper's official English abstract. Selecting one reveals a subdued neutral panel below the entry without moving either label; the disclosed panels remain collapsed by default and expose `aria-expanded` state to assistive technology.
 - **Google Scholar link** (`pub-scholar`) — a secondary external link directly below the `Papers` title. Repeated brackets remain decorative through CSS so the link reads as `[Google Scholar]` visually while its accessible name stays clean; it uses the standard link colors and a `44px` hit area.
-- **BibTeX copy** (`bib` toggle) — opening the BibTeX panel also copies its verified entry to the clipboard. The compact label stays in place and briefly reports the copy result; an `aria-live` region announces it for assistive technology. The abstract toggle only reveals and hides its panel.
+- **BibTeX copy** (`bib` toggle) — opening the BibTeX panel also copies its verified entry to the clipboard. Success fills the compact action chip with the primary accent, adds a check mark, and briefly reports `Copied`; an `aria-live` region announces it for assistive technology. The abstract toggle only reveals and hides its panel.
 - **Publications sentence** (`home-more`) — a restrained, left-aligned sentence after the biography at the `body` size. The short inline links point to the publications index and Google Scholar; the homepage does not repeat publication records.
 - **Section heading glyph** (`heading-icon`) — 22px Lucide line icon in primary, sitting before each `h2` on the homepage.
 - **Social links** — 18px icons inside 44px hit areas, so touch targets clear WCAG 2.5.8 without changing the glyph size.

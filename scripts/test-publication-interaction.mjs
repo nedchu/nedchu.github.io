@@ -17,6 +17,11 @@ function timeout(callback, delay = 0) {
   return nextTimerId - 1;
 }
 
+function clearTimeout(id) {
+  const index = timers.findIndex((timer) => timer.id === id);
+  if (index >= 0) timers.splice(index, 1);
+}
+
 async function flushPromises() {
   await Promise.resolve();
   await new Promise((resolvePromise) => setImmediate(resolvePromise));
@@ -55,6 +60,7 @@ function makeToggle(id, copyOnOpen, labelText) {
     getAttribute: (name) => attributes.get(name) || null,
     hasAttribute: (name) => attributes.has(name),
     setAttribute: (name, value) => attributes.set(name, value),
+    removeAttribute: (name) => attributes.delete(name),
     querySelector: (selector) =>
       selector === ".pub-toggle-label" ? label : null,
   };
@@ -102,6 +108,7 @@ const context = vm.createContext({
     },
   },
   setTimeout: timeout,
+  clearTimeout,
 });
 
 vm.runInContext(source, context, { filename: "assets/js/cite.js" });
@@ -114,6 +121,7 @@ assert.equal(bib.panel.hidden, false);
 await flushPromises();
 assert.equal(clipboardCalls, 1);
 assert.equal(bib.label.textContent, "Copied");
+assert.equal(bib.button.getAttribute("data-copy-state"), "success");
 
 advance(150);
 click(bib.button);
@@ -125,6 +133,7 @@ assert.equal(clipboardCalls, 2);
 
 advance(1500);
 assert.equal(bib.label.textContent, "bib");
+assert.equal(bib.button.getAttribute("data-copy-state"), null);
 
 click(abstract.button);
 assert.equal(abstract.panel.hidden, false);

@@ -1,5 +1,4 @@
 # 只保留与 Blowfish 默认值不同的站点覆盖；其余默认值由主题配置提供。
 colorScheme = "burufugu"
 defaultAppearance = "dark"
-enableSearch = true
 defaultSocialImage = "/img/og.png" # used as default for social media sharing (Open Graph and Twitter)

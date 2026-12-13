@@ -1,6 +1,11 @@
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import {
+  existsSync,
+  readFileSync,
+  readdirSync,
+  statSync,
+} from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -13,6 +18,36 @@ const manifest = JSON.parse(
 );
 const failures = [];
 const patchFile = join(root, "scripts", "theme", "blowfish.patch");
+
+for (const relativePath of [
+  "assets/js/search.js",
+  "assets/icons/search.svg",
+  "layouts/_default/index.json",
+  "layouts/partials/search.html",
+]) {
+  if (existsSync(join(themeRoot, relativePath))) {
+    failures.push(`主题仍包含已删除的搜索文件：${relativePath}`);
+  }
+}
+
+function sourceFiles(directory) {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const entryPath = join(directory, entry.name);
+    return entry.isDirectory() ? sourceFiles(entryPath) : [entryPath];
+  });
+}
+
+const searchPattern =
+  /(?:enableSearch|lib\/fuse|search-button(?:-mobile)?|search-wrapper|search-query|search\.(?:open_button_title|input_placeholder|close_button_title)|^search:[ \t]*$)/m;
+
+for (const directory of ["layouts", "config", "i18n", "assets/js", "assets/css"]) {
+  for (const sourceFile of sourceFiles(join(themeRoot, directory))) {
+    if (!statSync(sourceFile).isFile()) continue;
+    if (searchPattern.test(readFileSync(sourceFile, "utf8"))) {
+      failures.push(`主题仍残留搜索代码：${sourceFile.slice(themeRoot.length + 1)}`);
+    }
+  }
+}
 
 for (const item of manifest.overrides) {
   let contents;

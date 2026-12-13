@@ -16,11 +16,25 @@ cd "$ROOT"
 prune_theme() {
   local theme_root="$1"
   local head_partial="$theme_root/layouts/partials/head.html"
+  local base_partial="$theme_root/layouts/_default/baseof.html"
+  local desktop_menu_partial="$theme_root/layouts/partials/header/components/desktop-menu.html"
+  local mobile_menu_partial="$theme_root/layouts/partials/header/components/mobile-menu.html"
+  local params_file="$theme_root/config/_default/params.toml"
+  local main_css="$theme_root/assets/css/main.css"
+  local compiled_css="$theme_root/assets/css/compiled/main.css"
 
-  if [[ ! -f "$head_partial" ]]; then
-    echo "找不到主题文件：$head_partial" >&2
-    exit 1
-  fi
+  for theme_file in \
+    "$head_partial" \
+    "$base_partial" \
+    "$desktop_menu_partial" \
+    "$mobile_menu_partial" \
+    "$params_file" \
+    "$main_css"; do
+    if [[ ! -f "$theme_file" ]]; then
+      echo "找不到主题文件：$theme_file" >&2
+      exit 1
+    fi
+  done
 
   for relative_path in \
     assets/lib/mermaid \
@@ -31,6 +45,7 @@ prune_theme() {
     assets/lib/lite-youtube-embed \
     assets/lib/typeit \
     assets/lib/fuse \
+    assets/icons/search.svg \
     assets/css/components/carousel.css \
     assets/css/components/gallery.css \
     assets/js/chart.js \
@@ -47,6 +62,8 @@ prune_theme() {
     layouts/shortcodes/timelineItem.html \
     layouts/shortcodes/typeit.html \
     layouts/shortcodes/youtubeLite.html \
+    layouts/_default/index.json \
+    layouts/partials/search.html \
     static; do
     rm -rf "${theme_root:?}/$relative_path"
   done
@@ -69,15 +86,20 @@ prune_theme() {
     git apply "$PATCH_FILE"
   )
 
-  if grep -q 'lib/fuse/fuse.min.cjs' "$head_partial"; then
-    perl -0pi -e 's#\{\{ if \.Site\.Params\.enableSearch \| default false \}\}(?:.|\n)*?\{\{ end \}\}#{{ if .Site.Params.enableSearch | default false }}\n    {{ \$jsResources = \$jsResources | append (resources.Get "js/search.js") }}\n  {{ end }}#' "$head_partial"
+  # 本站不使用搜索，升级时同步移除配置、入口、弹窗和脚本串联。
+  perl -0pi -e 's#\n\s*\{\{ if \.Site\.Params\.enableSearch \| default false \}\}(?:.|\n)*?\{\{ end \}\}##' "$head_partial"
+  perl -0pi -e 's#\n\s*\{\{ if site\.Params\.enableSearch \| default false \}\}(?:.|\n)*?\{\{ end \}\}##' "$base_partial"
+  perl -0pi -e 's#\n\s*\{\{ if \.Site\.Params\.enableSearch \| default false \}\}(?:.|\n)*?\{\{ end \}\}##' "$desktop_menu_partial"
+  perl -0pi -e 's#\n\s*\{\{ if \.Site\.Params\.enableSearch \| default false \}\}(?:.|\n)*?\{\{ end \}\}##' "$mobile_menu_partial"
+  perl -0pi -e 's/^enableSearch\s*=\s*.*\n//m' "$params_file"
+  perl -0pi -e 's#\n/\* Search \*/\n\#search-query(?:.|\n)*?\n\}\n##' "$main_css"
+  if [[ -f "$compiled_css" ]]; then
+    perl -0pi -e 's#^#search-query[^{]*\{[^}]*\}\n##m' "$compiled_css"
   fi
+  perl -0pi -e 's/^search:\n(?:[ \t]+.*\n)*//m' \
+    "$theme_root/i18n/en.yaml" \
+    "$theme_root/i18n/zh-CN.yaml"
   perl -0pi -e 's#\n\s*\{\{ \$jsResources = \$jsResources \| append \(resources\.Get "js/katex-render\.js"\) \}\}##g' "$head_partial"
-
-  if grep -q 'lib/fuse/fuse.min.cjs' "$head_partial"; then
-    echo "主题 head.html 仍引用 Fuse，需人工检查搜索资源串联" >&2
-    exit 1
-  fi
 }
 
 if [[ -d themes/blowfish ]]; then
