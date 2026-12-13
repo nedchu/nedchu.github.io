@@ -168,13 +168,14 @@ rm -f config/_default/module.toml           # 手动安装不需要 module.toml
 
 ### 阶段 F：部署与切换（~1 小时）
 
-[`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) 在 `main` 更新时：
+[`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) 在 PR 和 `main` 更新时：
+
 - 固定 Hugo extended 0.169.0 和 Node.js 22；
 - 运行 `node scripts/check-site.mjs`，阻止构建错误、资源缺失和内部死链；
-- 用 Pages 输出的 `base_url` 构建 `public/`；
-- 通过 Pages 官方 artifacts 上传，并部署到 `github-pages` environment。
+- 用 `hugo.toml` 的 `baseURL` 构建 `public/`；
+- 仅 `main` 上传 Pages artifact，并把 `pages: write` / `id-token: write` 限定在部署 job。
 
-也支持从 Actions 页面手动触发；只有 `main` 分支会执行部署。
+也支持从 Actions 页面手动触发；PR 只做检查，只有 `main` 会执行部署。
 
 - 手动一步：GitHub 仓库 Settings → Pages → Source = **GitHub Actions**。
 - 验收：push 后 Action 绿；<https://nedchu.github.io> 内容正确；旧 URL（`/publication/sigmod-2024/`、`/sigmod2024.pdf`）逐条 200。
