@@ -86,14 +86,6 @@ button,
   @apply h-[5rem] w-[5rem];
 }
 
-/* Search */
-#search-query::-webkit-search-cancel-button,
-#search-query::-webkit-search-decoration,
-#search-query::-webkit-search-results-button,
-#search-query::-webkit-search-results-decoration {
-  @apply hidden;
-}
-
 /* RTL support */
 .prose blockquote {
   @apply rtl:pr-4 rtl:border-l-0 rtl:border-r-4;

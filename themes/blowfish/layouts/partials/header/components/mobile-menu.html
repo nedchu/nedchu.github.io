@@ -20,16 +20,6 @@
     </button>
   {{ end }}
 
-  {{ if .Site.Params.enableSearch | default false }}
-    <button
-      id="search-button-mobile"
-      aria-label="{{ i18n "search.open_button_title" }}"
-      class="flex items-center justify-center bf-icon-color-hover"
-      title="{{ i18n "search.open_button_title" }}">
-      {{ partial "icon.html" "search" }}
-    </button>
-  {{ end }}
-
   {{ if or
     .Site.Menus.main
     .Site.Menus.subnavigation

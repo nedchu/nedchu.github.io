@@ -201,23 +201,8 @@ try {
     assertAbsent(`en/${taxonomy}`);
   }
 
-  for (const indexFile of ["index.json", "en/index.json"]) {
-    const entries = JSON.parse(readFileSync(join(output, indexFile), "utf8"));
-    if (
-      !entries.length ||
-      entries.some(
-        (entry) =>
-          !["page", "publication", "publication-entry"].includes(entry.type),
-      )
-    ) {
-      failures.push(`${indexFile} contains unexpected entries`);
-    }
-    if (
-      entries.filter((entry) => entry.type === "publication-entry").length !== 7
-    ) {
-      failures.push(`${indexFile} does not index all 7 publications`);
-    }
-  }
+  assertAbsent("index.json");
+  assertAbsent("en/index.json");
 
   const zhHome = readFileSync(join(output, "index.html"), "utf8");
   if (
@@ -241,6 +226,19 @@ try {
   }
   if (/<p[^>]*class=(?:"home-name-cn"|home-name-cn)/.test(enHome)) {
     failures.push("English hero contains a Chinese name line");
+  }
+
+  for (const [relativePath, html] of [
+    ["index.html", zhHome],
+    ["en/index.html", enHome],
+  ]) {
+    if (
+      html.includes("search-wrapper") ||
+      html.includes("search-button") ||
+      html.includes("search-query")
+    ) {
+      failures.push(`${relativePath} still renders the removed search interface`);
+    }
   }
 
   const zhPublications = readFileSync(
@@ -508,12 +506,12 @@ try {
     failures.push("English publication BibTeX citation keys are incomplete");
   }
 
-  let hasLightweightSearch = false;
+  let hasSearchScript = false;
   let hasPublicationToggleScript = false;
   for (const file of readdirSync(join(output, "js"))) {
     if (!extname(file).endsWith(".js")) continue;
     const source = readFileSync(join(output, "js", file), "utf8");
-    if (source.includes("DOMParser")) hasLightweightSearch = true;
+    if (source.includes("Search index request failed")) hasSearchScript = true;
     if (
       source.includes("[data-pub-toggle]") &&
       source.includes("data-copy-on-open")
@@ -524,8 +522,8 @@ try {
       failures.push(`Fuse is still bundled in js/${file}`);
     }
   }
-  if (!hasLightweightSearch) {
-    failures.push("lightweight search script is missing from the JS bundle");
+  if (hasSearchScript) {
+    failures.push("search script should not be published");
   }
   if (!hasPublicationToggleScript) {
     failures.push("publication toggle/copy script is missing from the JS bundle");
@@ -542,4 +540,4 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log("Site check passed: build, aliases, assets, search data, and local links.");
+console.log("Site check passed: build, aliases, assets, page content, and local links.");
