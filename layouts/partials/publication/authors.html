@@ -1,11 +1,11 @@
-{{/* 作者行：列表页与首页共用，本人名字加粗。
-   传入 dict：authors（作者数组）、prefix（CSS 前缀：pub / pub-mini）。
+{{/* 作者行：本人名字加粗。
+   传入 dict：authors（作者数组）、prefix（CSS 前缀）。
    数据来自 data/publications.yaml；详情页已删除。 */}}
 {{ $authors := .authors }}
 {{ $prefix := .prefix }}
 {{ with $authors }}
   {{- $selfNames := slice -}}
-  {{- range slice site.Params.Author.name site.Params.Author.heroName site.Params.Author.nativeName site.Params.Author.publicationName -}}
+  {{- range slice site.Params.Author.name site.Params.Author.publicationName -}}
     {{- with . }}{{ $selfNames = $selfNames | append (lower .) }}{{ end -}}
   {{- end -}}
   <p class="{{ $prefix }}-authors">

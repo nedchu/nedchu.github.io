@@ -69,6 +69,18 @@ function hasOpenPublicationPanel(html) {
   return /\baria-expanded\s*=\s*(?:"true"|'true'|true)(?:\s|>)/i.test(html);
 }
 
+function hasHeadingIcon(html, heading, iconClass) {
+  const headingIndex = html.indexOf(heading);
+  if (headingIndex < 0) return false;
+
+  const start = html.lastIndexOf("<h2", headingIndex);
+  const end = html.indexOf("</h2>", headingIndex);
+  if (start < 0 || end < 0) return false;
+
+  const headingHtml = html.slice(start, end);
+  return headingHtml.includes("heading-icon") && headingHtml.includes(iconClass);
+}
+
 function verifyInternalLinks() {
   for (const file of htmlFiles(output)) {
     const html = readFileSync(file, "utf8");
@@ -101,6 +113,18 @@ function verifyInternalLinks() {
 }
 
 try {
+  const themeOverrides = spawnSync(
+    process.execPath,
+    ["scripts/theme/check.mjs"],
+    {
+      cwd: root,
+      stdio: "inherit",
+    },
+  );
+  if (themeOverrides.status !== 0) {
+    throw new Error("theme override check failed");
+  }
+
   const build = spawnSync(
     "hugo",
     ["--minify", "--destination", output, "--printPathWarnings"],
@@ -181,9 +205,17 @@ try {
     const entries = JSON.parse(readFileSync(join(output, indexFile), "utf8"));
     if (
       !entries.length ||
-      entries.some((entry) => !["page", "publication"].includes(entry.type))
+      entries.some(
+        (entry) =>
+          !["page", "publication", "publication-entry"].includes(entry.type),
+      )
     ) {
       failures.push(`${indexFile} contains unexpected entries`);
+    }
+    if (
+      entries.filter((entry) => entry.type === "publication-entry").length !== 7
+    ) {
+      failures.push(`${indexFile} does not index all 7 publications`);
     }
   }
 
@@ -329,6 +361,12 @@ try {
   if (zhHome.includes("代表性论文") || zhHome.includes("pub-mini-item")) {
     failures.push("Chinese homepage still renders selected publications");
   }
+  if (
+    !hasHeadingIcon(zhHome, "简介", "lucide-user-round") ||
+    !hasHeadingIcon(zhHome, "其他", "lucide-layers")
+  ) {
+    failures.push("Chinese homepage heading icons are missing");
+  }
   if (!zhHome.includes("论文请见") || !zhHome.includes(">Papers</a>")) {
     failures.push("Chinese homepage is missing the all-publications link");
   }
@@ -354,6 +392,12 @@ try {
   }
   if (enHome.includes("Selected Publications") || enHome.includes("pub-mini-item")) {
     failures.push("English homepage still renders selected publications");
+  }
+  if (
+    !hasHeadingIcon(enHome, "Biography", "lucide-user-round") ||
+    !hasHeadingIcon(enHome, "Misc", "lucide-layers")
+  ) {
+    failures.push("English homepage heading icons are missing");
   }
   if (
     !enHome.includes("See the") ||

@@ -19,22 +19,17 @@ colors:
     muted-dark: "#969CAC"
 typography:
   name-serif:
-    fontFamily: "Newsreader, Georgia, serif"
+    fontFamily: "Newsreader, Noto Serif SC, Georgia, serif"
     fontSize: 3.5rem
     fontWeight: 500
     lineHeight: 1.05
     letterSpacing: -0.01em
   name-serif-mobile:
-    fontFamily: "Newsreader, Georgia, serif"
+    fontFamily: "Newsreader, Noto Serif SC, Georgia, serif"
     fontSize: 2.25rem
     fontWeight: 500
     lineHeight: 1.05
     letterSpacing: -0.01em
-  native-name:
-    fontFamily: "Noto Serif SC, Songti SC, serif"
-    fontSize: 1.6rem
-    fontWeight: 700
-    letterSpacing: 0.12em
   role:
     fontFamily: "system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: 1.125rem
@@ -74,10 +69,8 @@ typography:
 rounded:
   pill: 999px
 spacing:
-  xs: 4px
   sm: 8px
   md: 16px
-  lg: 22px
   xl: 32px
 motion:
   quick:
@@ -136,7 +129,7 @@ Text selection reuses the accent at 22% opacity, so highlighting a sentence read
 
 ## Typography
 
-Body text is the system sans stack — no webfont download for running text. Two faces break that rule, both confined to the hero: the name is set in Newsreader 500 (`3.5rem`, desktop) and self-hosted as a subsetted woff2 (`static/fonts/newsreader-500.woff2`, `font-display: swap`), because a serif name carries an academic register the rest of the page does not need; the Chinese name is set in a subsetted Noto Serif SC (weight 700, tracking `0.12em`) and sits on its own line under the English name, one size down, so the two read as one identity block without crowding the name line. The role line stays on the system stack — no third webfont.
+Body text is the system sans stack — no webfont download for running text. The hero name uses one display scale in both languages: Newsreader 500 for English, with a self-hosted subsetted woff2 (`static/fonts/newsreader-500.woff2`, `font-display: swap`), and a subsetted Noto Serif SC fallback for the Chinese edition. Each language shows its own name once at the same `3.5rem` desktop / `2.25rem` mobile scale; there is no secondary name line. The role line stays on the system stack — no third webfont.
 
 Numerals in dates and years are tabular (`tabular-nums`) so year columns stay aligned. Section headings use no negative letter-spacing, because the site can contain CJK headings where optical tightening looks wrong.
 
@@ -148,7 +141,7 @@ Homepage content uses one centred column, max width `56rem` — about 95 charact
 
 Misc is ordinary prose in the same reading column as the biography. It uses two short paragraphs so the teaching history, competition background, and personal hobbies read as one human note rather than a CV table.
 
-The hero is a two-column band centred in the `56rem` column — a 200px circular portrait left, text right, one `xl` step (`32px`) apart — and the text column runs a `xs / sm / md` stack (`4px` before the Chinese name, `8px` between name and role, `16px` before the social row): the name sits tight over the role because the two form one identity block, then the social row takes a wider step. A small company mark follows the organisation name on the role line. Below `640px` the band collapses to one column with an `md` gap and the portrait moves above the text, capped at `320px` wide so it never dominates a phone screen.
+The hero is a two-column band centred in the `56rem` column — a 200px circular portrait left, text right, one `xl` step (`32px`) apart — and the text column uses `sm / md` steps (`8px` between name and role, `16px` before the social row): the name sits tight over the role because the two form one identity block, then the social row takes a wider step. A small company mark follows the organisation name on the role line. Below `640px` the band collapses to one column with an `md` gap and the portrait moves above the text, reduced to `160px` so it does not dominate a phone screen.
 
 The 404 page uses the same left-aligned reading column as the rest of the site. It fills the available vertical space without forcing the footer off-screen; an oversized, very pale `404` sits behind the copy as a quiet watermark. The actions wrap when space is tight so both labels remain readable on phones.
 
@@ -164,9 +157,9 @@ Pills (`999px`) are used by the hero portrait, publication action chips, and the
 
 Short and functional. Links gain an underline, the Cite label flips to `Copied` for 1.5s, and everything else is static — the hero does not animate on load. No entrance animations, no parallax.
 
-The scale is deliberately short: `3.5 / 2.25` for the serif name, `0.55em` for the Chinese name, `1.125` for the hero role line, `1.4` for section headings, `1.125 / 1.05` for publication titles, then `1 / 0.9 / 0.85 / 0.8` for body, small, meta and caption. Intermediate sizes were removed rather than tolerated — `0.875`, `0.8125`, `0.95` and `0.78` all used to exist and were indistinguishable at reading distance.
+The scale is deliberately short: `3.5 / 2.25` for the serif name, `1.125` for the hero role line, `1.4` for section headings, `1.125 / 1.4` for publication titles, then `1 / 0.9 / 0.85 / 0.8` for body, small, meta and caption. Intermediate sizes were removed rather than tolerated — `0.875`, `0.8125`, `0.95` and `0.78` all used to exist and were indistinguishable at reading distance.
 
-Keyboard focus is always visible: a 2px ring in primary (`primary-400` in dark) with a 2px offset, applied to links and buttons. `prefers-reduced-motion: reduce` drops the hover lift and keeps only the color transition.
+Keyboard focus is always visible: a 2px ring in primary (`primary-400` in dark) with a 2px offset, applied to links and buttons. `prefers-reduced-motion: reduce` removes the remaining color transitions.
 
 ## Voice & Content Strategy
 
@@ -177,7 +170,7 @@ First person, factual, past tense for shipped work. Sentences name the technique
 - **Hero role mark** — the Ant Group mark sits inline after the organisation name at `1.1em` height, follows the role line's `1.125rem` size, and uses a slight baseline adjustment. It has no plate because the mark is part of the identity line rather than a standalone row item.
 - **Inline project mark** — VSAG is the only product logo in the biography, kept at `0.85em` beside its name. Other products are plain text links so a list of vendor names does not become a row of unrelated brand marks.
 - **Inline crest** (`org--crest`) — the university crests in the biography run inline at `1.5em` height, width following the original aspect ratio, so a tall shield and a round seal share one optical height. They have no background or border because a plate at text size would read as a button.
-- **Hero** — a two-column band: the name (Newsreader 500, `3.5rem`) followed by the Chinese name on its own line, the role line, and the social links on the left; a 200px rounded portrait with a primary ring on the right. Below `640px` it stacks, portrait first.
+- **Hero** — a two-column band: a 200px circular portrait with a primary ring on the left; the language's name (Newsreader 500, or Noto Serif SC for Chinese, `3.5rem`), role line, and social links on the right. Below `640px` it stacks, portrait first.
 - **Publication year navigation** (`pub-year-nav`) — a compact row of year links directly below the publications-page heading. It links to the matching year groups in the archive.
 - **Publication entry** (`pub-entry`) — a single-column, archive-style record separated by hairlines. A closed record reads as linked title, author list, venue, then a dense action-chip row led by BibTeX and the abstract. Titles and authors use the `text.ink` hierarchy; the venue line uses regular-weight `text.muted`, and resource labels stay lowercase and identical across both languages so the paper identity scans first.
 - **Publication disclosure** (`pub-toggle` / `pub-panel`) — the BibTeX and abstract labels stay in their original places in the action row. Both editions show the paper's official English abstract. Selecting one reveals a subdued neutral panel below the entry without moving either label; the disclosed panels remain collapsed by default and expose `aria-expanded` state to assistive technology.

@@ -1,7 +1,7 @@
 /* ---- 中文名字体 ----
    Noto Serif SC 只子集化了「储德明」三个字（约 1.7KB，自托管）。
-   重新生成：scripts/fetch-cjk-subset.sh 储德明
-   字体只作用于 .home-native-name，正文中文仍走系统黑体栈。 */
+   重新生成：scripts/fetch-font.sh cjk 储德明
+   字体只作用于 .home-name，正文中文仍走系统黑体栈。 */
 @font-face {
   font-family: "Noto Serif SC";
   src: url("/fonts/noto-serif-700.woff2") format("woff2");
@@ -321,7 +321,7 @@ html.dark .pub-panel {
   src: url("/fonts/newsreader-500.woff2") format("woff2");
 }
 
-/* Hero：参考 Danqi Chen 主页，左文右图；移动端堆叠、照片置顶 */
+/* Hero：左图右文；移动端堆叠、照片置顶 */
 .home-hero {
   display: flex;
   flex-direction: row;
@@ -354,17 +354,6 @@ html.dark .pub-panel {
 
 html.dark .home-name {
   color: rgb(var(--color-neutral)); /* {colors.text.on-dark} */
-}
-
-/* 中文名与英文名同行，字号相对名字；不单独占一行 */
-.home-name-cn {
-  margin: 0.25rem 0 0; /* {spacing.xs} */
-  font-family: "Noto Serif SC", "Songti SC", "STSong", serif; /* {typography.native-name} */
-  font-size: 1.6rem;
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: 0.12em;
-  white-space: nowrap;
 }
 
 .home-role {
@@ -777,6 +766,14 @@ html.dark button:focus-visible,
 html.dark summary:focus-visible,
 html.dark [tabindex]:focus-visible {
   outline-color: rgb(var(--color-primary-400));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pub-links a,
+  .pub-links button,
+  .home-links a {
+    transition: none;
+  }
 }
 
 /* ---- 选中文本 ---- */

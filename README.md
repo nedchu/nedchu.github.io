@@ -5,11 +5,11 @@ Deming CHU（储德明）的个人主页，使用 Hugo 和 [Blowfish](https://bl
 - 线上地址：<https://nedchu.github.io>
 - 设计规范：[DESIGN.md](DESIGN.md)
 - 旧站快照：git tag `legacy-2024-12-07`，对应 `master` 分支
-- 重建、打磨和静态文件说明：[重建计划](docs/homepage-rebuild-plan.md)、[主页打磨](docs/homepage-polish-plan.md)、[静态文件](docs/static-files.md)
+- `static/` 文件清单：[docs/static-files.md](docs/static-files.md)
 
 ## 快速开始
 
-本地开发需要 Hugo extended 0.169.x（Blowfish v3.12.0 支持 0.169.0 到 0.172.0）和 Git。
+依赖：Hugo **extended** 0.169.x（Blowfish v3.12.0 支持 0.168.0–0.171.0）、Git。冒烟检查另需 Node.js 18+，生产构建仍不需要 Node。
 
 ```bash
 hugo server                   # http://localhost:1313
@@ -40,11 +40,20 @@ node scripts/check-site.mjs   # 检查 alias、资源、搜索数据和内部链
 - 语言和菜单配置在 `config/_default/`，界面文案在 `i18n/`。
 - `/zh/`、`/zh/publication/` 和 `/about/` 通过 alias 保留，旧链接仍可访问。
 
+## 字体
+
+首页的名字用 Newsreader 500（英文），「储德明」用 Noto Serif SC 700（只子集化这三个字，约 1.7KB），两者都自托管在 `static/fonts/`，不依赖外部 CDN。Newsreader 只保留基本拉丁字符（约 37KB），只在首页 preload；正文仍是系统无衬线栈。
+
+- 中文名改了要重新生成子集：`scripts/fetch-font.sh cjk 新的中文名`
+- Newsreader 子集重新生成：运行 `scripts/fetch-font.sh newsreader`
+- 字体只作用于 hero 的名字（`.home-name`），正文中文仍走系统黑体栈（`PingFang SC` / `Hiragino` / `微软雅黑` / `Noto Sans SC`）
+- 想换字体：改脚本里的 `FAMILY` / `SLUG`，再同步 `assets/css/custom.css` 里的 `@font-face` 和 `.home-name`
+
 ## 设计与样式
 
-颜色、字体、间距和组件规则都记在 [DESIGN.md](DESIGN.md)，格式采用 Google 的 [design.md](https://github.com/google-labs-code/design.md)。
+配色、字号、间距和组件规则都记在 [DESIGN.md](DESIGN.md)，格式采用 Google 的 [design.md](https://github.com/google-labs-code/design.md)。改设计时先更新 `DESIGN.md`，再改 CSS。CSS 里的每个颜色都要注明对应 token，token 之外不要再加新颜色。
 
-改设计时先更新 `DESIGN.md`，再改 CSS。CSS 里的每个颜色都要注明对应 token，token 之外不要再加新颜色。
+需要校验时使用一次性的 npx：
 
 ```bash
 npx --yes @google/design.md lint DESIGN.md
@@ -56,10 +65,12 @@ npx --yes @google/design.md lint DESIGN.md
 
 主题以手动安装方式放在 `themes/blowfish`，构建时不联网，也就不会因为 Hugo Modules 解析整套依赖而卡在跨境网络上。
 
-- 当前版本记录在 `themes/blowfish/VERSION`。
-- 升级主题时运行 `scripts/update-theme.sh v3.13.0`。脚本从 goproxy.cn 镜像下载对应版本，只复制主题运行所需的目录。
-- 脚本会裁掉未使用的可选库、重复 favicon、Fuse 搜索和主题自带的搜索脚本，再替换现有主题。
-- 升级后检查 `config/_default/` 是否需要补充新参数。
+- 当前版本见 `themes/blowfish/VERSION`
+- 升级：`scripts/theme/update.sh <tag>`（从 Blowfish Releases 选择已发布 tag；脚本走 goproxy.cn 镜像下载并裁剪主题）
+- 更新脚本会先裁剪未使用的可选库、重复 favicon、Fuse 搜索和主题自带的搜索脚本，再替换现有主题
+- `scripts/theme/blowfish.patch` 记录本站需要的主题小修；上游上下文变化时升级会停止
+- `scripts/theme/overrides.json` 固定站点覆盖所依赖的主题源文件指纹；源文件变化时站点检查会提示人工合并
+- 升级后记得同步检查 `config/_default/` 是否需要新增参数
 
 ## 部署
 

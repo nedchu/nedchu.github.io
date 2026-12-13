@@ -63,7 +63,7 @@
 
               {{ partial "publication/authors.html" (dict "authors" $pub.authors "prefix" "pub") }}
               <div class="pub-meta">
-                {{ partial "publication/venue.html" (dict "venue" $pub.venue "year" $pub.year "venueFull" $pub.venueFull "prefix" "pub") }}
+                {{ partial "publication/venue.html" (dict "venue" $pub.venue "year" $pub.year "prefix" "pub") }}
                 {{ partial "publication/links.html" (dict "pub" $pub) }}
               </div>
             </article>

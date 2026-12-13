@@ -47,17 +47,16 @@ static/
 - `site.webmanifest` 的 PWA 图标指向 `/icons/android-chrome-*.png`。
 - `layouts/partials/favicons.html` 引用 `/favicon.ico` 和 `/icons/` 下的其余尺寸。
 
-主题自带的 `static/` 已由 `scripts/prune-theme.sh` 删除，不会产生第二套 favicon。
+主题自带的 `static/` 已由 `scripts/theme/update.sh` 删除，不会产生第二套 favicon。
 
 ## 图片
 
-`img/orgs/` 放机构、竞赛和岗位标识（Ant Group、ECNU、UNSW、ICPC），`img/brands/` 只保留 VSAG 项目 logo。数据库产品名使用正文链接，不再为每个产品加载品牌图。
+`img/orgs/` 放机构和岗位标识（Ant Group、ECNU、UNSW），`img/brands/` 只保留 VSAG 项目 logo。数据库产品名使用正文链接，不再为每个产品加载品牌图。
 
 引用位置：
 
 - `config/_default/languages.*.toml`：hero 职位行的 `/img/orgs/ant-group.webp`
 - `content/_index.md` 与 `_index.zh.md`：UNSW、ECNU 校徽和 VSAG 项目 logo
-- `assets/home/misc.md`：UNSW 与 ICPC 标识
 
 ## 维护规则
 
