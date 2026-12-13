@@ -137,7 +137,7 @@ Homepage section headings are one step smaller than article body headings: `1.4r
 
 ## Layout
 
-Homepage content uses one centred column, max width `56rem` — about 95 characters at the 16px body size, which is where the homepage prose actually measures. Homepage blocks sit `2.5rem` apart, and headings inside a block sit `2rem` apart; the biography and misc blocks use the same two values. The publications page uses a slightly narrower `54rem` column so long author lists remain scannable without making the archive feel like a card grid. Year groups sit `2.75rem` apart, closed publication records use `1.25rem` of vertical padding, and the action row takes a distinct `0.75rem` step below the venue, so each paper reads as a separate record with clear breathing room.
+Homepage content uses one centred column, max width `56rem` — about 95 characters at the 16px body size, which is where the homepage prose actually measures. Homepage blocks sit `2.5rem` apart, and headings inside a block sit `2rem` apart; the biography and misc blocks use the same two values. The publications page uses a slightly narrower `54rem` column so long author lists remain scannable without making the archive feel like a card grid. Year groups sit `1.75rem` apart, closed publication records use `0.875rem` of vertical padding, and the action row takes a distinct `0.45rem` step below the venue, so each paper reads as a separate record with clear breathing room.
 
 Misc is ordinary prose in the same reading column as the biography. It uses two short paragraphs so the teaching history, competition background, and personal hobbies read as one human note rather than a CV table.
 
