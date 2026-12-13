@@ -1,0 +1,19 @@
+{{/* 论文链接行：PDF / Code / Slides / Video / Cite。
+   传入 dict：pub（data/publications.yaml 的一条记录）。 */}}
+{{ $pub := .pub }}
+{{ $title := $pub.title | plainify }}
+{{ $bibtex := partial "publication/bibtex.html" (dict "pub" $pub) }}
+{{ $pdfLabel := i18n "publication.pdf" }}
+{{ $codeLabel := i18n "publication.code" }}
+{{ $slidesLabel := i18n "publication.slides" }}
+{{ $videoLabel := i18n "publication.video" }}
+{{ $citeLabel := i18n "publication.cite" }}
+{{ $opensNewTab := i18n "article.opens_new_tab" }}
+
+<p class="pub-links">
+  {{ with $pub.pdf }}<a href="{{ . }}" target="_blank" rel="noopener" aria-label="{{ printf "%s: %s (%s)" $pdfLabel $title $opensNewTab }}">{{ $pdfLabel }}</a>{{ end }}
+  {{ with $pub.code }}<a href="{{ . }}" target="_blank" rel="noopener" aria-label="{{ printf "%s: %s (%s)" $codeLabel $title $opensNewTab }}">{{ $codeLabel }}</a>{{ end }}
+  {{ with $pub.slides }}<a href="{{ . }}" target="_blank" rel="noopener" aria-label="{{ printf "%s: %s (%s)" $slidesLabel $title $opensNewTab }}">{{ $slidesLabel }}</a>{{ end }}
+  {{ with $pub.video }}<a href="{{ . }}" target="_blank" rel="noopener" aria-label="{{ printf "%s: %s (%s)" $videoLabel $title $opensNewTab }}">{{ $videoLabel }}</a>{{ end }}
+  <button type="button" class="pub-links-cite" data-bibtex="{{ $bibtex }}">{{ $citeLabel }}</button>
+</p>

@@ -1,0 +1,22 @@
+{{/* 覆盖主题 render-heading：首页的小标题带线性图标，其他页面保持原样。 */}}
+{{ $anchor := anchorize .Anchor }}
+{{ $iconMap := dict
+  "Biography" "home-biography"
+  "Misc" "home-misc"
+  "个人简介" "home-biography"
+  "其他" "home-misc"
+}}
+{{ $icon := "" }}
+{{ if and .Page.IsHome (eq .Level 2) }}
+  {{ $icon = index $iconMap .PlainText }}
+{{ end }}
+<h{{ .Level }} class="relative group">
+  {{- with $icon }}<span class="heading-icon" aria-hidden="true">{{ partial "icon.html" . }}</span>{{ end -}}
+  {{ .Text | safeHTML }}
+  <div id="{{ $anchor }}" class="anchor"></div>
+  {{ if .Page.Params.showHeadingAnchors | default (.Page.Site.Params.article.showHeadingAnchors | default true) }}
+    <span class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+      <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#{{ $anchor }}" aria-label="{{ i18n "article.anchor_label" }}">#</a>
+    </span>
+  {{ end }}
+</h{{ .Level }}>

@@ -1,0 +1,16 @@
+{{/* venue 行：列表页与首页共用。
+   传入 dict：venue、year、venueFull（可选）、prefix（CSS 前缀）、full（true 时输出会议全称）。 */}}
+{{ $venue := .venue }}
+{{ $year := .year }}
+{{ $prefix := .prefix }}
+{{ $full := .full }}
+{{ with $venue }}
+  <p class="{{ $prefix }}-venue">
+    <strong>{{ . }}</strong>{{ with $year }} · {{ . }}{{ end }}
+  </p>
+{{ end }}
+{{ if $full }}
+  {{- with .venueFull }}
+  <p class="{{ $prefix }}-venue-full">{{ . }}</p>
+  {{- end }}
+{{ end }}

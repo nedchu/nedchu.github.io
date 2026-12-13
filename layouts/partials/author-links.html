@@ -1,0 +1,25 @@
+{{ with .Site.Params.Author.links }}
+  {{ $labels := dict
+    "github" (i18n "social.github")
+    "google-scholar" (i18n "social.google_scholar")
+    "email" (i18n "social.email")
+  }}
+  <div class="flex flex-wrap text-neutral-400 dark:text-neutral-500 space-x-2">
+    {{ range $links := . }}
+      {{ range $name, $url := $links }}
+        {{ $isEmail := eq $name "email" }}
+        {{ $label := index $labels $name | default ($name | title) }}
+        <a
+          class="{{ cond $isEmail "email-link" "" }} hover:text-primary-700 dark:hover:text-primary-400"
+          href="{{ cond $isEmail "#" ($url | safeURL) }}"
+          {{ if $isEmail }}data-email="{{ $url | base64Encode }}"{{ end }}
+          target="_blank"
+          aria-label="{{ $label }}"
+          title="{{ $label }}"
+          rel="me noopener noreferrer">
+          <span class="inline-block align-text-bottom">{{ partial "icon.html" $name }}</span>
+        </a>
+      {{ end }}
+    {{ end }}
+  </div>
+{{ end }}

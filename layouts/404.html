@@ -1,0 +1,30 @@
+{{ define "main" }}
+  <section class="error-404" aria-labelledby="error-404-title">
+    <span class="error-404-visual" aria-hidden="true">404</span>
+    <div class="error-404-content">
+      <p class="error-404-code">{{ i18n "not_found.code" }}</p>
+      <h1 id="error-404-title">{{ i18n "not_found.heading" }}</h1>
+      <p class="error-404-message">{{ i18n "not_found.message" }}</p>
+      <div class="error-404-links">
+        <a href="{{ "" | relLangURL }}">{{ i18n "not_found.home" }}</a>
+        <a href="{{ "/publication/" | relLangURL }}">{{ i18n "not_found.publications" }}</a>
+      </div>
+    </div>
+  </section>
+  {{ if eq site.Language.Lang "zh" }}
+    <script>
+      if (
+        window.location.pathname.startsWith("/en/") &&
+        window.location.pathname !== "/en/404.html"
+      ) {
+        window.location.replace("/en/404.html");
+      }
+    </script>
+  {{ end }}
+  <script>
+    document.title =
+      {{ printf "%s · %s" (i18n "not_found.heading") site.Title | jsonify | safeJS }};
+    const titleMeta = document.querySelector('meta[name="title"]');
+    if (titleMeta) titleMeta.content = document.title;
+  </script>
+{{ end }}

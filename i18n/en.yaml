@@ -1,0 +1,33 @@
+home:
+  all_publications_lead: "See the "
+  all_publications_link: "publications page"
+  all_publications_join: " or "
+  all_publications_tail: "&nbsp;for more papers."
+
+publication:
+  years_nav: "Browse by year"
+  pdf: "PDF"
+  code: "Code"
+  slides: "Slides"
+  video: "Video"
+  cite: "Cite"
+  copied: "Copied"
+  copy_failed: "Copy failed"
+  copy_announcement: "BibTeX copied to clipboard"
+  copy_failed_announcement: "Could not copy BibTeX"
+
+not_found:
+  code: "ERROR 404"
+  heading: "Page not found"
+  message: "The page you're looking for doesn't exist or has moved."
+  home: "Home"
+  publications: "Publications"
+
+nav:
+  main_menu: "Main menu"
+  mobile_menu: "Mobile menu"
+
+social:
+  github: "GitHub"
+  google_scholar: "Google Scholar"
+  email: "Email"

@@ -1,0 +1,18 @@
+{{/* 覆盖主题 header/components/translations.html（v3.12.0 副本）。
+   差异：语言切换改成单击直接跳转，不再用 hover/focus 展开下拉。
+   两语言时只渲染「另一种语言」的入口：英文页显示“中文”，中文页显示“EN”。
+   .IsTranslated 为 false 的页面（404 等）不显示。 */}}
+{{ if .IsTranslated }}
+  {{ range .AllTranslations }}
+    {{ if ne .Language.Lang $.Language.Lang }}
+      <a
+        href="{{ .RelPermalink }}"
+        class="flex items-center bf-icon-color-hover"
+        aria-label="{{ .Language.Params.displayName }}"
+        title="{{ .Language.Params.displayName }}">
+        <span class="me-1">{{ partial "icon.html" "language" }}</span>
+        <span class="text-sm font-medium">{{ .Language.Params.displayName | emojify }}</span>
+      </a>
+    {{ end }}
+  {{ end }}
+{{ end }}

@@ -1,0 +1,73 @@
+{{ define "main" }}
+  {{ $publications := hugo.Data.publications }}
+  {{ $scholarURL := "" }}
+  {{ range .Site.Params.Author.links }}
+    {{ with index . "google-scholar" }}{{ $scholarURL = . }}{{ end }}
+  {{ end }}
+  {{ $years := slice }}
+  {{ range $publications }}
+    {{ $years = $years | append .year }}
+  {{ end }}
+  {{ $years = sort (uniq $years) "value" "desc" }}
+  {{ $pdfLabel := i18n "publication.pdf" }}
+  {{ $opensNewTab := i18n "article.opens_new_tab" }}
+
+  <header class="pub-page-head mt-5">
+    <h1 class="text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+      {{ .Title | emojify }}
+    </h1>
+    {{ with $scholarURL }}
+      <a
+        class="pub-scholar"
+        href="{{ . | safeURL }}"
+        target="_blank"
+        rel="me noopener noreferrer"
+        aria-label="{{ i18n "social.google_scholar" }} ({{ i18n "article.opens_new_tab" }})">
+        {{ i18n "social.google_scholar" }} ↗
+      </a>
+    {{ end }}
+  </header>
+
+  <nav class="pub-year-nav" aria-label="{{ i18n "publication.years_nav" }}">
+    {{ range $years }}
+      <a href="#year-{{ . }}">{{ . }}</a>
+    {{ end }}
+  </nav>
+
+  {{ with .Content }}
+    <section class="prose mt-6 dark:prose-invert">{{ . }}</section>
+  {{ end }}
+
+  <section class="pub-list">
+    {{ range $years }}
+      {{ $year := . }}
+      <section class="pub-year-group" aria-labelledby="year-{{ $year }}">
+        <h2 id="year-{{ $year }}" class="pub-year-heading">{{ $year }}</h2>
+        <div class="pub-year-items">
+          {{ range sort (where $publications "year" $year) "weight" }}
+            {{ $pub := . }}
+            <article class="pub-entry">
+              <h3 class="pub-title">
+                {{ with $pub.pdf }}
+                  <a
+                    href="{{ . | safeURL }}"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="{{ printf "%s: %s (%s)" $pdfLabel ($pub.title | plainify) $opensNewTab }}">
+                    {{ $pub.title | emojify }}
+                  </a>
+                {{ else }}
+                  {{ $pub.title | emojify }}
+                {{ end }}
+              </h3>
+
+              {{ partial "publication/authors.html" (dict "authors" $pub.authors "prefix" "pub") }}
+              {{ partial "publication/venue.html" (dict "venue" $pub.venue "year" $pub.year "venueFull" $pub.venueFull "prefix" "pub") }}
+              {{ partial "publication/links.html" (dict "pub" $pub) }}
+            </article>
+          {{ end }}
+        </div>
+      </section>
+    {{ end }}
+  </section>
+{{ end }}

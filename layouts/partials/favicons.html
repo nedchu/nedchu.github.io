@@ -1,0 +1,8 @@
+{{/* 站点覆盖主题的 favicons partial：/favicon.ico 放根路径以兼容自动请求，
+   其余尺寸只放 /icons/。
+   主题 head.html 检测到这个 partial 后会优先使用它。 */}}
+<link rel="apple-touch-icon" sizes="180x180" href="{{ "icons/apple-touch-icon.png" | relURL }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ "icons/favicon-32x32.png" | relURL }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ "icons/favicon-16x16.png" | relURL }}">
+<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="any">
+<link rel="manifest" href="{{ "site.webmanifest" | relURL }}">

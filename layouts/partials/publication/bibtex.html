@@ -1,0 +1,15 @@
+{{/* 从 data/publications.yaml 的一条记录生成 BibTeX 字符串，供列表页与首页的 Cite 按钮共用。
+   期刊（TKDE）用 @article，其余按会议 @inproceedings。citation key 用 key 字段。 */}}
+{{ $pub := .pub }}
+{{ $title := $pub.title | plainify }}
+{{ $authors := delimit $pub.authors " and " }}
+{{ $venue := $pub.venueFull | default $pub.venue }}
+{{ $year := string $pub.year }}
+{{ $key := $pub.key }}
+{{ $bibtex := "" }}
+{{ if eq $pub.venue "TKDE" }}
+  {{ $bibtex = printf "@article{%s,\n  title = {%s},\n  author = {%s},\n  journal = {%s},\n  year = {%s}\n}" $key $title $authors $venue $year }}
+{{ else }}
+  {{ $bibtex = printf "@inproceedings{%s,\n  title = {%s},\n  author = {%s},\n  booktitle = {%s},\n  year = {%s}\n}" $key $title $authors $venue $year }}
+{{ end }}
+{{ return $bibtex }}

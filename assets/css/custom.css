@@ -1,0 +1,664 @@
+/* ---- 中文名字体 ----
+   Noto Serif SC 只子集化了「储德明」三个字（约 1.7KB，自托管）。
+   重新生成：scripts/fetch-cjk-subset.sh 储德明
+   字体只作用于 .home-native-name，正文中文仍走系统黑体栈。 */
+@font-face {
+  font-family: "Noto Serif SC";
+  src: url("/fonts/noto-serif-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* ---- 色彩：DESIGN.md 令牌 → 代码 ----
+   DESIGN.md 的 token 是规范值，下面每个颜色都标出它对应哪个令牌。
+   括号里是 scheme 变量名（themes/blowfish/assets/css/schemes/burufugu.css）与原始色值。
+
+   brand.primary        #2F73CD  → --color-primary-600   链接、分节图标（浅色模式）
+   brand.primary-light  #60ACF6  → --color-primary-400   同上（深色模式）
+   text.ink             #0D1233  → --color-neutral-900   正文（浅色模式）
+   text.on-dark         #FFFFFF  → --color-neutral       正文（深色模式）
+   text.muted-light     #626A96  → --color-neutral-500   次级文字（浅色模式）
+   text.muted-dark      #969CAC  → --color-neutral-400   次级文字（深色模式）
+   surface.light        #FFFFFF  → 页面底色（浅色模式）
+   surface.dark         #161821  → --color-neutral-800   页面底色（深色模式）
+   其余 neutral 色阶（200 / 300 / 600 / 700）是 scheme 的层级步进，不是 DESIGN 令牌：
+   它们在令牌之上再分强弱（例如深色模式的标题用 200、次级用 300），不要当成新颜色引入。
+
+   边框色不在 token schema 里（组件只接受 backgroundColor / textColor / rounded / padding /
+   size 等），因此集中在下面两个变量里，对应 DESIGN.md 的 Elevation & Depth 段落。 */
+:root {
+  --link-text: rgb(var(--color-primary-700)); /* {colors.brand.primary-text} */
+  --rule-border: rgba(120, 120, 120, 0.28);
+  --pill-border: rgba(120, 120, 120, 0.35);
+}
+
+html.dark {
+  --link-text: rgb(var(--color-primary-400)); /* {colors.brand.primary-light} */
+  --rule-border: rgba(255, 255, 255, 0.14);
+  --pill-border: rgba(255, 255, 255, 0.2);
+}
+
+/* 正文链接的文字色：浅色模式用 700 step，白底上从 4.71:1 提到 5.87:1 */
+html:not(.dark) .prose {
+  --tw-prose-links: var(--link-text);
+}
+
+/* 论文列表页：按年份分组的单列档案式列表。
+   Blowfish 会自动加载 assets/css/custom.css，这里的类不依赖 Tailwind 编译产物。 */
+
+.pub-page-head {
+  display: block;
+}
+
+.pub-page-head h1 {
+  margin: 0;
+}
+
+.pub-scholar {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 0.25rem;
+  color: var(--link-text);
+  font-size: 0.9rem; /* {typography.body-small} */
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pub-year-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin-top: 1.5rem;
+  font-size: 0.9rem; /* {typography.body-small} */
+}
+
+.pub-year-nav a {
+  color: rgb(var(--color-neutral-600)); /* 非 token：scheme 步进 */
+  text-decoration: none;
+}
+
+html.dark .pub-year-nav a {
+  color: rgb(var(--color-neutral-300)); /* 非 token：scheme 步进 */
+}
+
+.pub-year-nav a:hover {
+  color: var(--link-text);
+  text-decoration: underline;
+}
+
+.pub-list {
+  margin-top: 2rem;
+}
+
+.pub-year-group + .pub-year-group {
+  margin-top: 3rem;
+}
+
+.pub-year-heading {
+  margin: 0;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--rule-border);
+  font-size: 1.4rem; /* {typography.heading-2} */
+  line-height: 1.35;
+}
+
+.pub-entry {
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--rule-border);
+}
+
+.pub-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.pub-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pub-title a:hover {
+  color: var(--link-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pub-authors {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem; /* {typography.body-small} */
+  line-height: 1.5;
+  color: rgb(var(--color-neutral-500)); /* {colors.text.muted-light} */
+}
+
+html.dark .pub-authors {
+  color: rgb(var(--color-neutral-400)); /* {colors.text.muted-dark} */
+}
+
+.pub-venue {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem; /* {typography.body-small} */
+  color: rgb(var(--color-neutral-700)); /* 非 token：scheme 步进，比正文深一档 */
+}
+
+html.dark .pub-venue {
+  color: rgb(var(--color-neutral-200)); /* 非 token：scheme 步进 */
+}
+
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.pub-links a,
+.pub-links button {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--pill-border);
+  border-radius: 9999px;
+  background: none;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: inherit;
+  line-height: inherit;
+  color: var(--link-text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.pub-links a:hover,
+.pub-links button:hover {
+  border-color: currentColor;
+}
+
+html.dark .pub-links a,
+html.dark .pub-links button {
+  border-color: var(--pill-border);
+}
+
+/* ---- 首页 ---- */
+
+/* 名字专用字体：Newsreader 500，latin 子集（static/fonts/，约 37KB）。
+   只在 hero 的名字上用，正文仍是系统无衬线栈。 */
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/newsreader-500.woff2") format("woff2");
+}
+
+/* Hero：参考 Danqi Chen 主页，左文右图；移动端堆叠、照片置顶 */
+.home-hero {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem; /* {spacing.xl} */
+  max-width: 56rem;
+  margin: 0 auto;
+  padding-top: 1rem;
+}
+
+.home-hero-text {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  max-width: 32rem;
+}
+
+.home-name {
+  margin: 0;
+  font-family: "Newsreader", "Noto Serif SC", Georgia, "Times New Roman", serif;
+  font-size: 3.5rem; /* {typography.name-serif} */
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: rgb(var(--color-neutral-900)); /* {colors.text.ink} */
+}
+
+html.dark .home-name {
+  color: rgb(var(--color-neutral)); /* {colors.text.on-dark} */
+}
+
+/* 中文名与英文名同行，字号相对名字；不单独占一行 */
+.home-name-cn {
+  margin: 0.25rem 0 0; /* {spacing.xs} */
+  font-family: "Noto Serif SC", "Songti SC", "STSong", serif; /* {typography.native-name} */
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.home-role {
+  margin: 0.5rem 0 0; /* {spacing.sm} */
+  font-size: 1.125rem; /* {typography.role} */
+  line-height: 1.6;
+  color: rgb(var(--color-neutral-700)); /* 非 token：scheme 步进 */
+}
+
+html.dark .home-role {
+  color: rgb(var(--color-neutral-200)); /* 非 token：scheme 步进 */
+}
+
+/* Hero 职位行中的公司标：跟随 role 字号，和机构名组成一个不可拆分的身份块 */
+.hero-role-mark {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  vertical-align: -0.08em;
+}
+
+.hero-role-mark img {
+  width: 1.1em;
+  height: 1.1em;
+  margin-left: 0.3em;
+  max-width: none;
+  object-fit: contain;
+}
+
+/* 职位里的链接不抢眼：正文色 + 细下划线，hover 才转链接色 */
+.home-role a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(var(--color-neutral-400), 0.55); /* 非 token：结构线 */
+}
+
+.home-role a:hover {
+  border-color: currentColor;
+  color: var(--link-text);
+}
+
+.home-links {
+  margin-top: 1rem;
+}
+
+/* 图标 24px，命中区 44px（WCAG 2.5.8）；整体降透明度，hover 恢复 */
+.home-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  font-size: 1.5rem;
+  opacity: 0.6; /* 非 token：图标弱化 */
+  transition: opacity 0.15s ease;
+}
+
+.home-links a:hover {
+  opacity: 1;
+}
+
+.home-photo {
+  flex: 0 0 200px;
+}
+
+.home-portrait {
+  display: block;
+  box-sizing: border-box;
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 9999px; /* {rounded.pill} */
+  border: 3px solid rgb(var(--color-primary-600)); /* {colors.brand.primary} */
+}
+
+html.dark .home-portrait {
+  border-color: rgb(var(--color-primary-400)); /* {colors.brand.primary-light} */
+}
+
+@media (max-width: 640px) {
+  .home-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem; /* {spacing.md} */
+    padding-top: 0.5rem; /* {spacing.sm} */
+  }
+
+  .home-hero-text {
+    max-width: none;
+  }
+
+  .home-name {
+    font-size: 2.25rem; /* {typography.name-serif-mobile} */
+  }
+
+  .home-photo {
+    flex: none;
+    align-self: center;
+  }
+
+  .home-portrait {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto;
+  }
+}
+
+.home-body {
+  max-width: 56rem;
+  margin: 2rem auto 0;
+  text-align: left;
+}
+
+.home-body .prose {
+  max-width: none;
+}
+
+.home-body h2 {
+  margin-top: 2rem;
+  font-size: 1.4rem;
+}
+
+.home-publications-link {
+  max-width: 56rem;
+  margin: 0.5rem auto 0;
+  font-size: 1rem; /* {typography.body} */
+  line-height: 1.7;
+}
+
+.home-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+/* ---- 404 ---- */
+.error-404 {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: min(34rem, calc(100vh - 10rem));
+  padding: 4rem 0;
+  overflow: hidden;
+}
+
+.error-404-visual {
+  position: absolute;
+  z-index: -1;
+  right: -0.04em;
+  top: 50%;
+  transform: translateY(-52%);
+  font-size: clamp(12rem, 30vw, 25rem);
+  font-weight: 800;
+  line-height: 0.74;
+  letter-spacing: -0.09em;
+  color: rgb(var(--color-neutral-900)); /* 非 token：scheme 步进 */
+  opacity: 0.035;
+  pointer-events: none;
+  user-select: none;
+}
+
+html.dark .error-404-visual {
+  color: rgb(var(--color-neutral-100)); /* 非 token：scheme 步进 */
+  opacity: 0.04;
+}
+
+.error-404-content {
+  width: 100%;
+  max-width: 38rem;
+}
+
+.error-404-code {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.2em;
+  color: rgb(var(--color-primary-700)); /* {colors.brand.primary-text} */
+}
+
+html.dark .error-404-code {
+  color: rgb(var(--color-primary-400)); /* {colors.brand.primary-light} */
+}
+
+.error-404 h1 {
+  margin: 0.5rem 0 0;
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.error-404-message {
+  max-width: 32rem;
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgb(var(--color-neutral-600)); /* 非 token：scheme 步进 */
+}
+
+html.dark .error-404-message {
+  color: rgb(var(--color-neutral-300)); /* 非 token：scheme 步进 */
+}
+
+.error-404-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.error-404-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--pill-border);
+  border-radius: 9999px;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.error-404-links a:hover {
+  border-color: currentColor;
+}
+
+.error-404-links a:first-child {
+  border-color: transparent;
+  background: rgb(var(--color-primary-600)); /* {colors.brand.primary} */
+  color: #ffffff; /* {colors.text.on-dark} */
+}
+
+html.dark .error-404-links a:first-child {
+  background: rgb(var(--color-primary-400)); /* {colors.brand.primary-light} */
+  color: rgb(var(--color-neutral-900)); /* {colors.text.ink} */
+}
+
+@media (max-width: 639px) {
+  .error-404 {
+    min-height: 28rem;
+    padding: 3rem 0;
+  }
+
+  .error-404-visual {
+    right: -0.12em;
+    font-size: clamp(10rem, 58vw, 17rem);
+  }
+}
+
+/* ---- 中文排版 ---- */
+/* 英文优先系统 sans，中文按 PingFang / Hiragino / 微软雅黑 / Noto 回退，
+   覆盖 Tailwind 的 font-sans，避免不同平台中文落到衬线或默认宋体。 */
+html body {
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Text",
+    "Segoe UI",
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    "Noto Sans SC",
+    sans-serif;
+}
+
+/* 中文段落需要更松的行高，1.8 比 prose 默认的 1.75 稍舒服 */
+.prose p,
+.prose li {
+  line-height: 1.8;
+}
+
+/* 中文标题不吃西文的负字距，行高略放宽 */
+.prose h1,
+.prose h2,
+.prose h3 {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+/* ---- 首页底部：Misc ---- */
+.home-misc {
+  max-width: 56rem;
+  margin: 2.5rem auto 3rem;
+  text-align: left;
+}
+
+/* 该 section 同时带 .prose，Tailwind 的 .prose 会把 max-width 设成 65ch、
+   把 margin 设成 0，盖掉上面的 56rem / auto 居中；双类提高特异性，
+   让 Misc 和论文列表同宽、同一条左基准线。 */
+.home-misc.prose {
+  max-width: 56rem;
+  margin: 2.5rem auto 3rem;
+}
+
+.home-misc h2 {
+  margin-top: 2rem;
+  font-size: 1.4rem;
+}
+
+/* ---- 小节标题图标 ---- */
+.heading-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-inline-end: 0.45rem;
+  vertical-align: -0.25rem;
+  color: rgb(var(--color-primary-600)); /* {colors.brand.primary} */
+  opacity: 0.9;
+}
+
+html.dark .heading-icon {
+  color: rgb(var(--color-primary-400)); /* {colors.brand.primary-light} */
+}
+
+.heading-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* 正文行内的机构小图标（Ant Group） */
+.org {
+  white-space: nowrap;
+}
+
+.org img {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin: 0 0.25em 0 0;
+  vertical-align: -0.1em;
+  max-width: none;
+  object-fit: contain;
+}
+
+/* 校徽比公司 logo 细节多，行内放大到 1.15em 高，宽度按原比例 */
+.org--crest img {
+  width: auto;
+  height: 1.5em;
+  margin-right: 0.3em;
+  vertical-align: -0.4em;
+}
+
+/* 行内数据库品牌小图标 */
+.db {
+  white-space: nowrap;
+}
+
+.db img {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  /* 正文排版给 img 加了 2em 上下外边距，这里必须清掉才排得进一行 */
+  margin: 0 0.25em 0 0;
+  vertical-align: -0.1em;
+  max-width: none;
+}
+
+/* 数据库名是外链，跟正文里的其他链接同色 */
+.prose .db a {
+  color: rgb(var(--color-primary-600)); /* {colors.brand.primary} */
+  text-decoration: none;
+}
+
+html.dark .prose .db a {
+  color: rgb(var(--color-primary-400)); /* {colors.brand.primary-light} */
+}
+
+.prose .db a:hover {
+  text-decoration: underline;
+}
+
+/* ---- 深色模式：中性近黑底色 ----
+   burufugu 的 neutral 阶梯是偏蓝的 indigo（800 = #1A214A）。深色底换成带极轻
+   冷调的近黑后，深红校徽（ECNU #B70031）和藏蓝 logo（ICPC #004070）的对比度
+   从 2.25 / 1.45 提到 2.58 / 1.66。只影响 neutral，primary（天蓝）和
+   secondary（珊瑚）仍由 scheme 决定；明度顺序与原阶梯一一对应。 */
+html.dark {
+  --color-neutral-50: 247, 248, 251;
+  --color-neutral-100: 238, 240, 245;
+  --color-neutral-200: 220, 223, 231;
+  --color-neutral-300: 197, 202, 214;
+  --color-neutral-400: 150, 156, 172; /* {colors.text.muted-dark} */
+  --color-neutral-500: 104, 110, 126;
+  --color-neutral-600: 66, 71, 84;
+  --color-neutral-700: 42, 46, 56;  /* 非 token：scheme 暗色步进 */
+  --color-neutral-800: 22, 24, 33;  /* {colors.surface.dark} */
+  --color-neutral-900: 13, 15, 20;
+}
+
+/* ---- 焦点可见性 ----
+   站点此前没有任何 :focus-visible 规则，键盘 Tab 时完全看不出焦点在哪。
+   统一用主色 2px 环 + 2px 间距；深色模式换 primary-400，在近黑底上才够亮。 */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid rgb(var(--color-primary-600));
+  outline-offset: 2px;
+}
+
+html.dark a:focus-visible,
+html.dark button:focus-visible,
+html.dark summary:focus-visible,
+html.dark [tabindex]:focus-visible {
+  outline-color: rgb(var(--color-primary-400));
+}
+
+/* ---- 选中文本 ---- */
+::selection {
+  background: rgba(var(--color-primary-600), 0.22); /* {colors.selection} */
+}
+
+html.dark ::selection {
+  background: rgba(var(--color-primary-400), 0.35); /* {colors.selection-dark} */
+}
+

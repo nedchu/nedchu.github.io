@@ -1,0 +1,33 @@
+home:
+  all_publications_lead: "更多论文请见"
+  all_publications_link: "论文列表"
+  all_publications_join: "或"
+  all_publications_tail: "。"
+
+publication:
+  years_nav: "按年份浏览"
+  pdf: "PDF"
+  code: "代码"
+  slides: "幻灯片"
+  video: "视频"
+  cite: "引用"
+  copied: "已复制"
+  copy_failed: "复制失败"
+  copy_announcement: "BibTeX 已复制到剪贴板"
+  copy_failed_announcement: "无法复制 BibTeX"
+
+not_found:
+  code: "错误 404"
+  heading: "找不到网页"
+  message: "你访问的页面不存在或已经移动。"
+  home: "首页"
+  publications: "论文"
+
+nav:
+  main_menu: "主菜单"
+  mobile_menu: "移动端菜单"
+
+social:
+  github: "GitHub"
+  google_scholar: "Google Scholar"
+  email: "电子邮件"

@@ -1,0 +1,79 @@
+{{/* 首页 profile 布局：站点覆盖主题同名 partial。
+   - hero 参考 Danqi Chen 主页：左文右图，名字用自托管 Newsreader 500。
+   - 照片是 270×270 圆角矩形（原图 294×314，输出 1x；换高清图后可提到 540 做 2x）。
+   - 不再有 homeAvatarVariant / homeHeroLayout：布局固定为两栏，移动端堆叠、照片置顶。
+   - 正文左对齐限宽，避免主题把整页 text-center。 */}}
+{{ $author := .Site.Params.Author }}
+{{ $scholarURL := "" }}
+{{ range .Site.Params.Author.links }}
+  {{ with index . "google-scholar" }}{{ $scholarURL = . }}{{ end }}
+{{ end }}
+
+<section class="home-hero">
+{{ with $author.image }}
+    {{ $img := resources.Get . }}
+    {{ if $img }}
+      {{ $portrait := $img.Fill "294x294 Top q90" }}
+      <div class="home-photo">
+        <img
+          class="home-portrait"
+          src="{{ $portrait.RelPermalink }}"
+          width="200"
+          height="200"
+          alt="{{ $author.name }}"
+          loading="eager"
+          fetchpriority="high">
+      </div>
+    {{ end }}
+  {{ end }}
+
+<div class="home-hero-text">
+    <h1 class="home-name">{{ $author.heroName | default $author.name | default .Site.Title }}</h1>
+
+    {{ with $author.nativeName }}
+      <p class="home-name-cn">{{ . }}</p>
+    {{ end }}
+
+    {{ with $author.role }}
+      <p class="home-role">
+        {{- range $i, $line := . -}}
+          {{- if $i }}<br>{{ end -}}
+          {{- $line | safeHTML -}}
+        {{- end -}}
+      </p>
+    {{ end }}
+
+    <div class="home-links">
+      {{ partialCached "author-links.html" . }}
+    </div>
+  </div>
+</section>
+
+<div class="home-body">
+  <section class="prose dark:prose-invert">{{ .Content }}</section>
+</div>
+
+<p class="home-publications-link">
+  {{- i18n "home.all_publications_lead" -}}
+  <a class="home-more" href="{{ "/publication/" | relLangURL }}">{{ i18n "home.all_publications_link" }}</a>
+  {{- with $scholarURL -}}
+    {{- i18n "home.all_publications_join" -}}
+    <a
+      class="home-more home-scholar"
+      href="{{ . | safeURL }}"
+      target="_blank"
+      rel="me noopener noreferrer"
+      aria-label="{{ i18n "social.google_scholar" }} ({{ i18n "article.opens_new_tab" }})">
+      {{ i18n "social.google_scholar" }}
+    </a>
+  {{- end -}}
+  {{- i18n "home.all_publications_tail" | safeHTML -}}
+</p>
+
+<section class="home-misc prose dark:prose-invert">
+  {{ $miscPath := "home/misc.md" }}
+  {{ if ne site.Language.Lang "en" }}
+    {{ $miscPath = printf "home/misc.%s.md" site.Language.Lang }}
+  {{ end }}
+  {{ with resources.Get $miscPath }}{{ .Content | markdownify }}{{ end }}
+</section>

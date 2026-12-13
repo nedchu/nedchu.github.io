@@ -1,0 +1,11 @@
+{{/* 站点级脚注脚本：Cite 按钮的剪贴板逻辑，全站只加载一次。 */}}
+{{ with resources.Get "js/cite.js" }}
+  {{ $js := . | minify | fingerprint }}
+  <script
+    src="{{ $js.RelPermalink }}"
+    integrity="{{ $js.Data.Integrity }}"
+    data-copied="{{ i18n "publication.copied" }}"
+    data-copy-failed="{{ i18n "publication.copy_failed" }}"
+    data-copy-announcement="{{ i18n "publication.copy_announcement" }}"
+    data-copy-failed-announcement="{{ i18n "publication.copy_failed_announcement" }}"></script>
+{{ end }}

@@ -1,0 +1,12 @@
+# -- Main Menu --
+# Acceptable parameters are name, pageRef, page, url, title, weight.
+
+[[main]]
+  name = "Home"
+  pageRef = "/"
+  weight = 10
+
+[[main]]
+  name = "Publications"
+  pageRef = "publication"
+  weight = 20

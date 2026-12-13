@@ -1,0 +1,11 @@
+# -- 中文菜单 --
+
+[[main]]
+  name = "首页"
+  pageRef = "/"
+  weight = 10
+
+[[main]]
+  name = "论文"
+  pageRef = "publication"
+  weight = 20
