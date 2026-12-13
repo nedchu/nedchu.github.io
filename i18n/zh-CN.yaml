@@ -1,16 +1,18 @@
 home:
-  all_publications_lead: "更多论文请见"
-  all_publications_link: "论文列表"
-  all_publications_join: "或"
+  all_publications_lead: "论文请见 "
+  all_publications_link: "Papers"
+  all_publications_join: " 或 "
   all_publications_tail: "。"
 
 publication:
   years_nav: "按年份浏览"
-  pdf: "PDF"
-  code: "代码"
-  slides: "幻灯片"
-  video: "视频"
-  cite: "引用"
+  pdf: "pdf"
+  code: "code"
+  slides: "slides"
+  video: "video"
+  abstract: "abstract"
+  bibtex: "bib"
+  bibtex_full: "BibTeX"
   copied: "已复制"
   copy_failed: "复制失败"
   copy_announcement: "BibTeX 已复制到剪贴板"
@@ -21,7 +23,7 @@ not_found:
   heading: "找不到网页"
   message: "你访问的页面不存在或已经移动。"
   home: "首页"
-  publications: "论文"
+  publications: "Papers"
 
 nav:
   main_menu: "主菜单"

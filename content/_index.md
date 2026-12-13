@@ -5,7 +5,7 @@ aliases:
   - /about/
 ---
 
-## 个人简介
+## 简介
 
 2024 年 12 月，我加入[蚂蚁集团](https://www.antgroup.com/)，任高级研发工程师。目前聚焦 RAG 评测与 Agentic RAG。我搭建了 RAG 评测闭环：定义指标、构建评测集、分析错误归因，再据此优化 RAG 与 Agentic RAG 的效果，并用 LLM Agent 自动化这一流程。
 

@@ -6,7 +6,7 @@
 {{ $full := .full }}
 {{ with $venue }}
   <p class="{{ $prefix }}-venue">
-    <strong>{{ . }}</strong>{{ with $year }} · {{ . }}{{ end }}
+    {{- . -}}{{ with $year }} · {{ . }}{{ end }}
   </p>
 {{ end }}
 {{ if $full }}

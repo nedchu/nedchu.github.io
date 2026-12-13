@@ -30,6 +30,21 @@
   featured: true
   weight: 1
   summary: "Open-source graph-based ANNS for production: cache-friendly prefetching, rebuild-free parameter tuning, and hardware-aware distance computation; up to 4x faster than HNSWlib at equal accuracy."
+  abstract:
+    en: |
+      Approximate nearest neighbor search (ANNS) is a fundamental problem in vector databases and AI infrastructures. Recent graph-based ANNS algorithms have achieved high search accuracy with practical efficiency. Despite the advancements, these algorithms still face performance bottlenecks in production, due to the random memory access patterns of graph-based search and the high computational overheads of vector distance. In addition, the performance of a graph-based ANNS algorithm is highly sensitive to parameters, while selecting the optimal parameters is cost-prohibitive, e.g., manual tuning requires repeatedly re-building the index. This paper introduces VSAG, an open-source framework that aims to enhance the in production performance of graph-based ANNS algorithms. VSAG has been deployed at scale in the services of Ant Group, and it incorporates three key optimizations: (i) efficient memory access: it reduces L3 cache misses with pre-fetching and cache-friendly vector organization; (ii) automated parameter tuning: it automatically selects performance-optimal parameters without requiring index rebuilding; (iii) efficient distance computation: it leverages modern hardware, scalar quantization, and smartly switches to low-precision representation to dramatically reduce the distance computation costs. We evaluate VSAG on real-world datasets. The experimental results show that VSAG achieves the state-of-the-art performance and provides up to 4× speedup over HNSWlib (an industry-standard library) while ensuring the same accuracy.
+  bibtex: |
+    @article{vsag-2025,
+      author = {Zhong, Xiaoyao and Li, Haotian and Jin, Jiabao and Yang, Mingyu and Chu, Deming and Wang, Xiangyu and Shen, Zhitao and Jia, Wei and Gu, George and Xie, Yi and Lin, Xuemin and Shen, Heng Tao and Song, Jingkuan and Cheng, Peng},
+      title = {{VSAG}: An Optimized Search Framework for Graph-Based Approximate Nearest Neighbor Search},
+      journal = {Proceedings of the VLDB Endowment},
+      volume = {18},
+      number = {12},
+      pages = {5017--5030},
+      year = {2025},
+      doi = {10.14778/3750601.3750624},
+      url = {https://doi.org/10.14778/3750601.3750624}
+    }
 
 - key: biclique-2025
   title: "Most Similar Biclique Search at Scale"
@@ -50,6 +65,23 @@
   featured: true
   weight: 2
   summary: "Finds bicliques whose vertices are maximally similar, with Mosib's exact search, three graph-reduction rules, and a MinHash partition for the global variant."
+  abstract:
+    en: |
+      The biclique is a fundamental model of bipartite cohesive subgraphs. To analyze a bipartite graph, many existing works seek the maximum biclique, that is, the biclique with the largest number of edges. However, our finding is that the most similar biclique (i.e., the biclique whose vertices are the most similar to each other) can be a good alternative for understanding the network. Using the model, we can detect meaningful communities with high similarity and avoid unnecessary searches based on vertex similarity. In particular, we aim to find (i) local most similar biclique: the biclique that contains a query node q and the similarity between vertices is the highest, and (ii) global most similar biclique: the biclique with the highest similarity between vertices.
+
+      Despite the NP-hardness of the problems, this paper presents two efficient algorithms, Mosib and Mosib-GloApp. Specifically, our Mosib is an exact algorithm for the most similar biclique search. The algorithm incorporates three novel graph reduction rules that can reduce the size of the bipartite graph while preserving the most similar biclique, as well as two similarity-first search rules that can prioritize the bicliques with high similarity in the search. These techniques can significantly improve the practical efficiency of the algorithm. Meanwhile, our Mosib-GloApp is an approximate algorithm that adopts a novel MinHash-based dividing method, and it can further improve the efficiency of the global most similar biclique search. We experimentally evaluate our algorithms on real-world networks, and show that the most similar biclique models can find meaningful results while being computed efficiently.
+  bibtex: |
+    @article{biclique-2025,
+      author = {Chu, Deming and Gao, Zhizhi and Zhang, Fan and Zhang, Wenjie and Lin, Xuemin and Tian, Zhihong},
+      title = {Most Similar Biclique Search at Scale},
+      journal = {Proceedings of the VLDB Endowment},
+      volume = {18},
+      number = {4},
+      pages = {1022--1034},
+      year = {2025},
+      doi = {10.14778/3717755.3717763},
+      url = {https://doi.org/10.14778/3717755.3717763}
+    }
 
 - key: sigmod-2024
   title: "Graph Summarization: Compactness Meets Efficiency"
@@ -60,8 +92,8 @@
     - Deming Chu
     - Fan Zhang
     - Wenjie Zhang
-    - Xuemin Lin
     - Ying Zhang
+    - Xuemin Lin
   pdf: "/sigmod2024.pdf"
   code: "https://github.com/nedchu/mags-release"
   slides: ""
@@ -69,6 +101,23 @@
   featured: true
   weight: 3
   summary: "Compresses a graph into a compact summary while keeping construction cheap, optimizing summary size and build cost jointly."
+  abstract:
+    en: |
+      As the volume and ubiquity of graphs increase, a compact graph representation becomes essential for enabling efficient storage, transfer, and processing of graphs. Given a graph, the graph summarization problem asks for a compact representation that consists of a summary graph and the corrections, such that we can recreate the original graph from the representation exactly. Although this problem has been studied extensively, the existing works either trade summary compactness for efficiency, or vice versa. In particular, a well-known greedy method provides the most compact summary but incurs prohibitive time cost, while the state-of-the-art algorithms with practical overheads are more than 20% behind in summary compactness in our comparison with the greedy method.
+
+      This paper presents Mags and Mags-DM, two algorithms that aim to bridge the compactness and efficiency in graph summarization. Mags adopts the existing greedy paradigm that provides state-of-the-art compactness, but significantly improves its efficiency with a novel algorithm design. Meanwhile, Mags-DM follows a different paradigm with practical efficiency and overcomes its limitations in compactness. Moreover, both algorithms can support parallel computing environments. We evaluate Mags and Mags-DM on graphs up to billion-scale and demonstrate that they achieve state-of-the-art in both compactness and efficiency, rather than in one of them. Compared with the method that offers state-of-the-art compactness, Mags and Mags-DM have a small difference (< 0.1% and < 2.1%) in compactness. For efficiency, Mags is on average 11.1x and 4.2x faster than the two state-of-the-art algorithms with practical overheads, while Mags-DM can further reduce the running time by 13.4x compared with Mags. This shows that graph summarization algorithms can be made practical while still offering a compact summary.
+  bibtex: |
+    @article{sigmod-2024,
+      author = {Chu, Deming and Zhang, Fan and Zhang, Wenjie and Zhang, Ying and Lin, Xuemin},
+      title = {Graph Summarization: Compactness Meets Efficiency},
+      journal = {Proceedings of the ACM on Management of Data},
+      volume = {2},
+      number = {3},
+      pages = {1--26},
+      year = {2024},
+      doi = {10.1145/3654943},
+      url = {https://doi.org/10.1145/3654943}
+    }
 
 - key: tkde2024
   title: "Discovering and Maintaining the Best k in Core Decomposition"
@@ -90,6 +139,21 @@
   featured: true
   weight: 4
   summary: "Discovers the best k for core decomposition and maintains it as the graph changes, avoiding a full recomputation on every update."
+  abstract:
+    en: |
+      The mode of k-core and its hierarchical decomposition have been applied in many areas, such as sociology, the world wide web, and biology. Algorithms on related studies often need an input value of parameter k, while there is no existing solution other than manual selection. In this paper, given a graph and a scoring metric, we aim to find the best value of k such that the score of the k-core (or k-core set) is the highest. The problem is challenging because there are various community scoring metrics and the computation is costly on large datasets. With the well-designed vertex ordering, we propose time-and-space-optimal algorithms to compute the best k, which are applicable to most community metrics. As real-world networks are often fast-evolving, we also design a novel framework to maintain the best k-core (set) against graph dynamics. We prove the dynamic algorithms are bounded, i.e., the update cost is decided by the changes of input and output. The proposed algorithms can benefit the solutions to k-core-related problems and their dynamic counterparts. Extensive experiments are conducted on 10 real-world networks with size up to billion-scale, which validates the efficiency of our algorithms and the effectiveness of the resulting k-cores.
+  bibtex: |
+    @article{tkde2024,
+      author = {Chu, Deming and Zhang, Fan and Zhang, Wenjie and Lin, Xuemin and Zhang, Ying and Xia, Yinglong and Zhang, Chenyi},
+      title = {Discovering and Maintaining the Best $k$ in Core Decomposition},
+      journal = {IEEE Transactions on Knowledge and Data Engineering},
+      volume = {36},
+      number = {11},
+      pages = {5954--5971},
+      year = {2024},
+      doi = {10.1109/TKDE.2024.3389989},
+      url = {https://doi.org/10.1109/TKDE.2024.3389989}
+    }
 
 - key: vldb-2024
   title: "Influence Maximization via Vertex Countering"
@@ -110,6 +174,23 @@
   featured: false
   weight: 5
   summary: "Introduces vertex countering to model how vertices compete for influence, then builds a seed-selection algorithm on it for influence maximization."
+  abstract:
+    en: |
+      Competitive viral marketing considers the product competition of multiple companies, where each user may adopt one product and propagate the product to other users. Existing studies focus on a traditional seeding strategy where a company only selects seeds from the users with no adopted product to maximize its influence (i.e., the number of users who will adopt its product). However, influential users are often rare, and the gain from traditional seeding will degrade as the number of seeds increases. Therefore, in this paper, we study the promising countering strategy which is to counter some users who initially use other products s.t. they will turn to adopting the target product and recommending it to others.
+
+      We propose the problem of influence countering: given a graph, a budget b, a target company C_t, and a set S of the seeds adopting different companies (where each seed adopts one company), we counter b users in S who do not adopt C_t to turn to adopt C_t s.t. the expected number of users who eventually adopt C_t in the influence diffusion is maximized. Following existing studies, we formalize the diffusion process by the Multi-Campaigner Independent Cascade model. We prove the influence countering problem is #P-complete and its influence computation is #P-hard. Then, we propose two novel algorithms MIC and MIC+ to address the problem. In general, MIC estimates seed influence by its empirical average influence in multiple graph samplings, while MIC+ improves MIC by reducing the cost of influence estimation and the required number of samples. Given pre-set ε and l, both algorithms return a (1 - ε)-approximate solution with at least 1 - n^-l probability. We also design an index for MIC+ to efficiently process graphs that are frequently updated. The experiments on 8 real-world datasets show that our algorithms are efficient in practice while offering strong result quality.
+  bibtex: |
+    @article{vldb-2024,
+      author = {Xie, Jiadong and Chen, Zehua and Chu, Deming and Zhang, Fan and Lin, Xuemin and Tian, Zhihong},
+      title = {Influence Maximization via Vertex Countering},
+      journal = {Proceedings of the VLDB Endowment},
+      volume = {17},
+      number = {6},
+      pages = {1297--1309},
+      year = {2024},
+      doi = {10.14778/3648160.3648171},
+      url = {https://doi.org/10.14778/3648160.3648171}
+    }
 
 - key: icde2022
   title: "Hierarchical Core Decomposition in Parallel: From Construction to Subgraph Search"
@@ -129,6 +210,19 @@
   featured: true
   weight: 6
   summary: "Parallel algorithms for building the hierarchical core decomposition and for subgraph search on top of it, both designed for large graphs."
+  abstract:
+    en: |
+      The model of k-core discovers a novel hierarchical structure of a network, which has been widely applied in various areas, e.g., sociology, biology, and brain science. Based on the containment relations of k-cores with different k, the hierarchical core decomposition (HCD) of a graph formalizes the hierarchy of all k-cores for each possible k. HCD is effective in locating high-quality subgraphs (e.g., densest subgraph search) and exploring particular network phenomena (e.g., user engagement study). However, existing solutions of HCD are still not efficient enough, for both the hierarchy construction and the subgraph search on the hierarchy. In this paper, we propose the first parallel construction algorithm PHCD for HCD, using a new union-find-based paradigm, and the first parallel algorithm PBKS to search high-quality subgraphs from the hierarchy with respect to various community scoring metrics. We prove the problem of hierarchy construction is P-complete (difficult to parallelize effectively). Despite the negative result, our PHCD has a near-linear time cost, and PBKS is time-optimal in score computation for most community metrics. Extensive experiments are conducted on 10 real-world networks, where our proposed parallel algorithms significantly outperform the existing solutions, for both the hierarchy construction and the subgraph search.
+  bibtex: |
+    @inproceedings{icde2022,
+      author = {Chu, Deming and Zhang, Fan and Zhang, Wenjie and Lin, Xuemin and Zhang, Ying},
+      title = {Hierarchical Core Decomposition in Parallel: From Construction to Subgraph Search},
+      booktitle = {2022 IEEE 38th International Conference on Data Engineering (ICDE)},
+      pages = {1138--1151},
+      year = {2022},
+      doi = {10.1109/ICDE53745.2022.00090},
+      url = {https://doi.org/10.1109/ICDE53745.2022.00090}
+    }
 
 - key: chu-2020
   title: "Finding the Best k in Core Decomposition: A Time and Space Optimal Solution"
@@ -141,7 +235,7 @@
     - Xuemin Lin
     - Wenjie Zhang
     - Ying Zhang
-    - Xia Yinglong
+    - Yinglong Xia
     - Chenyi Zhang
   pdf: "/icde2020.pdf"
   code: ""
@@ -150,3 +244,16 @@
   featured: true
   weight: 7
   summary: "Gives a time- and space-optimal algorithm for finding the best k, so core decomposition no longer depends on a user-chosen parameter."
+  abstract:
+    en: |
+      The mode of k-core and its hierarchical decomposition have been applied in many areas, such as sociology, the world wide web, and biology. Algorithms on related studies often need an input value of parameter k, while there is no existing solution other than manual selection. In this paper, given a graph and a scoring metric, we aim to efficiently find the best value of k such that the score of the k-core (or k-core set) is the highest. The problem is challenging because there are various community scoring metrics and the computation is costly on large datasets. With the well-designed vertex ordering techniques, we propose time and space optimal algorithms to compute the best k, which are applicable to most community metrics. The proposed algorithms can compute the score of every k-core (set) and can benefit the solutions to other k-core related problems. Extensive experiments are conducted on 10 real-world networks with size up to billion-scale, which validates both the efficiency of our algorithms and the effectiveness of the resulting k-cores.
+  bibtex: |
+    @inproceedings{chu-2020,
+      author = {Chu, Deming and Zhang, Fan and Lin, Xuemin and Zhang, Wenjie and Zhang, Ying and Xia, Yinglong and Zhang, Chenyi},
+      title = {Finding the Best $k$ in Core Decomposition: A Time and Space Optimal Solution},
+      booktitle = {2020 IEEE 36th International Conference on Data Engineering (ICDE)},
+      pages = {685--696},
+      year = {2020},
+      doi = {10.1109/ICDE48307.2020.00065},
+      url = {https://doi.org/10.1109/ICDE48307.2020.00065}
+    }

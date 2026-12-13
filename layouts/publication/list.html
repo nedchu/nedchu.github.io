@@ -23,7 +23,7 @@
         target="_blank"
         rel="me noopener noreferrer"
         aria-label="{{ i18n "social.google_scholar" }} ({{ i18n "article.opens_new_tab" }})">
-        {{ i18n "social.google_scholar" }} ↗
+        {{ i18n "social.google_scholar" }}
       </a>
     {{ end }}
   </header>
@@ -62,8 +62,10 @@
               </h3>
 
               {{ partial "publication/authors.html" (dict "authors" $pub.authors "prefix" "pub") }}
-              {{ partial "publication/venue.html" (dict "venue" $pub.venue "year" $pub.year "venueFull" $pub.venueFull "prefix" "pub") }}
-              {{ partial "publication/links.html" (dict "pub" $pub) }}
+              <div class="pub-meta">
+                {{ partial "publication/venue.html" (dict "venue" $pub.venue "year" $pub.year "venueFull" $pub.venueFull "prefix" "pub") }}
+                {{ partial "publication/links.html" (dict "pub" $pub) }}
+              </div>
             </article>
           {{ end }}
         </div>
