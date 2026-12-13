@@ -1,4 +1,4 @@
-{{/* 论文链接行：PDF / Code / Slides / Video / Cite。
+{{/* 论文资源行：外部链接、默认收起的摘要与 BibTeX。
    传入 dict：pub（data/publications.yaml 的一条记录）。 */}}
 {{ $pub := .pub }}
 {{ $title := $pub.title | plainify }}
@@ -7,13 +7,58 @@
 {{ $codeLabel := i18n "publication.code" }}
 {{ $slidesLabel := i18n "publication.slides" }}
 {{ $videoLabel := i18n "publication.video" }}
-{{ $citeLabel := i18n "publication.cite" }}
+{{ $abstractLabel := i18n "publication.abstract" }}
+{{ $bibtexLabel := i18n "publication.bibtex" }}
+{{ $bibtexFullLabel := i18n "publication.bibtex_full" }}
 {{ $opensNewTab := i18n "article.opens_new_tab" }}
+{{ $abstract := "" }}
+{{ with $pub.abstract }}
+  {{ if reflect.IsMap . }}
+    {{ with index . "en" }}{{ $abstract = . }}{{ end }}
+  {{ else }}
+    {{ $abstract = . }}
+  {{ end }}
+{{ end }}
 
-<p class="pub-links">
+<div class="pub-actions">
+  <button
+    type="button"
+    class="pub-toggle"
+    data-pub-toggle
+    data-copy-on-open
+    aria-expanded="false"
+    aria-controls="bibtex-{{ $pub.key }}"
+    aria-label="{{ $bibtexFullLabel }}">
+    <span class="pub-toggle-label">{{ $bibtexLabel }}</span>
+  </button>
+  {{ with $abstract }}
+    <button
+      type="button"
+      class="pub-toggle"
+      data-pub-toggle
+      aria-expanded="false"
+      aria-controls="abstract-{{ $pub.key }}">
+      <span class="pub-toggle-label">{{ $abstractLabel }}</span>
+    </button>
+  {{ end }}
   {{ with $pub.pdf }}<a href="{{ . }}" target="_blank" rel="noopener" aria-label="{{ printf "%s: %s (%s)" $pdfLabel $title $opensNewTab }}">{{ $pdfLabel }}</a>{{ end }}
   {{ with $pub.code }}<a href="{{ . }}" target="_blank" rel="noopener" aria-label="{{ printf "%s: %s (%s)" $codeLabel $title $opensNewTab }}">{{ $codeLabel }}</a>{{ end }}
   {{ with $pub.slides }}<a href="{{ . }}" target="_blank" rel="noopener" aria-label="{{ printf "%s: %s (%s)" $slidesLabel $title $opensNewTab }}">{{ $slidesLabel }}</a>{{ end }}
   {{ with $pub.video }}<a href="{{ . }}" target="_blank" rel="noopener" aria-label="{{ printf "%s: %s (%s)" $videoLabel $title $opensNewTab }}">{{ $videoLabel }}</a>{{ end }}
-  <button type="button" class="pub-links-cite" data-bibtex="{{ $bibtex }}">{{ $citeLabel }}</button>
-</p>
+</div>
+<div class="pub-disclosures">
+  <div
+    class="pub-panel pub-panel--bibtex"
+    id="bibtex-{{ $pub.key }}"
+    data-pub-panel
+    hidden>
+    <pre class="pub-bibtex"><code>{{ $bibtex }}</code></pre>
+  </div>
+  {{ with $abstract }}
+    <div
+      class="pub-panel pub-abstract"
+      id="abstract-{{ $pub.key }}"
+      data-pub-panel
+      hidden>{{ . | markdownify }}</div>
+  {{ end }}
+</div>

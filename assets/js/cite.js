@@ -1,4 +1,4 @@
-/* Cite 按钮：点击把 data-bibtex 里的 BibTeX 直接写入剪贴板，不再展开预览。 */
+/* 论文资源：固定标签原位展开 BibTeX/摘要，并支持复制 BibTeX。 */
 (function () {
   var live;
   var script = document.currentScript;
@@ -59,19 +59,33 @@
   }
 
   document.addEventListener("click", function (event) {
-    var button = event.target.closest("[data-bibtex]");
-    if (!button) return;
-    event.preventDefault();
-
-    var label = button.textContent;
-    copy(button.getAttribute("data-bibtex") || "").then(function (copied) {
-      button.textContent = copied ? labels.copied : labels.failed;
-      announce(
-        copied ? labels.copiedAnnouncement : labels.failedAnnouncement,
+    var toggle = event.target.closest("[data-pub-toggle]");
+    if (toggle) {
+      var panel = document.getElementById(
+        toggle.getAttribute("aria-controls") || "",
       );
-      setTimeout(function () {
-        button.textContent = label;
-      }, 1500);
-    });
+      if (!panel) return;
+      var opening = panel.hidden;
+      panel.hidden = !panel.hidden;
+      toggle.setAttribute("aria-expanded", String(!panel.hidden));
+
+      if (opening && toggle.hasAttribute("data-copy-on-open")) {
+        var source = panel.querySelector("code") || panel;
+        var label = toggle.querySelector(".pub-toggle-label");
+        var originalLabel = label ? label.textContent : "";
+        copy(source.textContent || "").then(function (copied) {
+          if (label) {
+            label.textContent = copied ? labels.copied : labels.failed;
+            setTimeout(function () {
+              label.textContent = originalLabel;
+            }, 1500);
+          }
+          announce(
+            copied ? labels.copiedAnnouncement : labels.failedAnnouncement,
+          );
+        });
+      }
+      return;
+    }
   });
 })();

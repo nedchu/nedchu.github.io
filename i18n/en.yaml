@@ -1,15 +1,18 @@
 home:
   all_publications_lead: "See the "
-  all_publications_link: "publications page"
+  all_publications_link: "Papers"
   all_publications_join: " or "
   all_publications_tail: "&nbsp;for more papers."
 
 publication:
   years_nav: "Browse by year"
-  pdf: "PDF"
-  code: "Code"
-  slides: "Slides"
-  video: "Video"
+  pdf: "pdf"
+  code: "code"
+  slides: "slides"
+  video: "video"
+  abstract: "abstract"
+  bibtex: "bib"
+  bibtex_full: "BibTeX"
   cite: "Cite"
   copied: "Copied"
   copy_failed: "Copy failed"
@@ -21,7 +24,7 @@ not_found:
   heading: "Page not found"
   message: "The page you're looking for doesn't exist or has moved."
   home: "Home"
-  publications: "Publications"
+  publications: "Papers"
 
 nav:
   main_menu: "Main menu"

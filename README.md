@@ -25,7 +25,7 @@ node scripts/check-site.mjs   # 检查 alias、资源、搜索数据和内部链
 | --- | --- |
 | `config/_default/` | Hugo、语言、菜单和 Markdown 配置 |
 | `content/` | 中英文首页与论文列表 |
-| `data/publications.yaml` | 论文列表、链接和 BibTeX 数据源 |
+| `data/publications.yaml` | 论文列表、链接、官方英文摘要和 BibTeX 数据源 |
 | `layouts/` | 404 页面、论文列表和相关 partials |
 | `assets/` | 自定义 CSS、JavaScript、图片和首页 Misc 内容 |
 | `static/` | 论文 PDF、字体、图标等原样发布文件 |
