@@ -74,12 +74,19 @@
         var label = toggle.querySelector(".pub-toggle-label");
         var originalLabel = label ? label.dataset.label || label.textContent : "";
         copy(source.textContent || "").then(function (copied) {
+          if (toggle.copyResetTimer) clearTimeout(toggle.copyResetTimer);
+          toggle.setAttribute(
+            "data-copy-state",
+            copied ? "success" : "failure",
+          );
           if (label) {
             label.textContent = copied ? labels.copied : labels.failed;
-            setTimeout(function () {
-              label.textContent = originalLabel;
-            }, 1500);
           }
+          toggle.copyResetTimer = setTimeout(function () {
+            toggle.removeAttribute("data-copy-state");
+            if (label) label.textContent = originalLabel;
+            toggle.copyResetTimer = null;
+          }, 1500);
           announce(
             copied ? labels.copiedAnnouncement : labels.failedAnnouncement,
           );

@@ -220,6 +220,20 @@ html.dark .pub-toggle:hover {
   background: rgb(var(--color-neutral-600));
 }
 
+.pub-toggle[data-copy-state="success"] {
+  border-color: rgb(var(--color-primary-600)); /* {colors.brand.primary} */
+  background: rgb(var(--color-primary-600)); /* {colors.brand.primary} */
+  color: rgb(var(--color-neutral)); /* {colors.text.on-dark} */
+  box-shadow: 0 0 0 3px rgba(var(--color-primary-600), 0.22); /* {colors.selection} */
+}
+
+html.dark .pub-toggle[data-copy-state="success"] {
+  border-color: rgb(var(--color-primary-400)); /* {colors.brand.primary-light} */
+  background: rgb(var(--color-primary-400)); /* {colors.brand.primary-light} */
+  color: rgb(var(--color-neutral-900)); /* {colors.text.ink} */
+  box-shadow: 0 0 0 3px rgba(var(--color-primary-400), 0.35); /* {colors.selection-dark} */
+}
+
 .pub-toggle {
   appearance: none;
   cursor: pointer;
@@ -233,6 +247,11 @@ html.dark .pub-toggle:hover {
 
 .pub-toggle[aria-expanded="true"]::after {
   content: "−";
+}
+
+.pub-toggle[data-copy-state="success"]::after {
+  content: "✓";
+  font-weight: 700;
 }
 
 .pub-disclosures {

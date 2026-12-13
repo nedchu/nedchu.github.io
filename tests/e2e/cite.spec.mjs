@@ -50,6 +50,7 @@ test.describe("Cite browser regression", () => {
     await expect.poll(() => normalizedClipboardText(page)).toBe(source);
     await expect(liveRegion(page)).toHaveText("BibTeX 已复制到剪贴板");
     await expect(button.locator(".pub-toggle-label")).toHaveText("已复制");
+    await expect(button).toHaveAttribute("data-copy-state", "success");
     expect(pageErrors).toEqual([]);
   });
 
@@ -170,6 +171,7 @@ test.describe("Cite browser regression", () => {
       await expectBibtexPanel(page, button, panel);
       await expect(liveRegion(page)).toHaveText("无法复制 BibTeX");
       await expect(button.locator(".pub-toggle-label")).toHaveText("复制失败");
+      await expect(button).toHaveAttribute("data-copy-state", "failure");
       expect(await page.evaluate(() => window.__execCommandCalls)).toBe(1);
       expect(pageErrors).toEqual([]);
     });
