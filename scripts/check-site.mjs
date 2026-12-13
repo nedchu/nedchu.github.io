@@ -114,6 +114,15 @@ try {
     throw new Error(`hugo exited with status ${build.status}`);
   }
 
+  const interaction = spawnSync(
+    process.execPath,
+    [join(root, "scripts/test-publication-interaction.mjs")],
+    { cwd: root, stdio: "inherit" },
+  );
+  if (interaction.status !== 0) {
+    failures.push("publication interaction test failed");
+  }
+
   [
     "index.html",
     "en/index.html",
@@ -262,6 +271,8 @@ try {
   }
   if (
     (zhPublications.match(/\sdata-copy-on-open\b/g) || []).length !== 7 ||
+    (zhPublications.match(/\sdata-label=bib\b/g) || []).length !== 7 ||
+    (zhPublications.match(/\sdata-label=abstract\b/g) || []).length !== 7 ||
     (zhPublications.match(/\sdata-bibtex=/g) || []).length !== 0 ||
     (zhPublications.match(/\bpages\s*=\s*\{/g) || []).length < 7 ||
     (zhPublications.match(/\bdoi\s*=\s*\{/g) || []).length < 7 ||
@@ -411,6 +422,8 @@ try {
   }
   if (
     (enPublications.match(/\sdata-copy-on-open\b/g) || []).length !== 7 ||
+    (enPublications.match(/\sdata-label=bib\b/g) || []).length !== 7 ||
+    (enPublications.match(/\sdata-label=abstract\b/g) || []).length !== 7 ||
     (enPublications.match(/\sdata-bibtex=/g) || []).length !== 0 ||
     (enPublications.match(/\bpages\s*=\s*\{/g) || []).length < 7 ||
     (enPublications.match(/\bdoi\s*=\s*\{/g) || []).length < 7 ||

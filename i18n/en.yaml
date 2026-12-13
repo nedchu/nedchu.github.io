@@ -13,7 +13,6 @@ publication:
   abstract: "abstract"
   bibtex: "bib"
   bibtex_full: "BibTeX"
-  cite: "Cite"
   copied: "Copied"
   copy_failed: "Copy failed"
   copy_announcement: "BibTeX copied to clipboard"

@@ -29,7 +29,7 @@
     aria-expanded="false"
     aria-controls="bibtex-{{ $pub.key }}"
     aria-label="{{ $bibtexFullLabel }}">
-    <span class="pub-toggle-label">{{ $bibtexLabel }}</span>
+    <span class="pub-toggle-label" data-label="{{ $bibtexLabel }}">{{ $bibtexLabel }}</span>
   </button>
   {{ with $abstract }}
     <button
@@ -38,7 +38,7 @@
       data-pub-toggle
       aria-expanded="false"
       aria-controls="abstract-{{ $pub.key }}">
-      <span class="pub-toggle-label">{{ $abstractLabel }}</span>
+      <span class="pub-toggle-label" data-label="{{ $abstractLabel }}">{{ $abstractLabel }}</span>
     </button>
   {{ end }}
   {{ with $pub.pdf }}<a href="{{ . }}" target="_blank" rel="noopener" aria-label="{{ printf "%s: %s (%s)" $pdfLabel $title $opensNewTab }}">{{ $pdfLabel }}</a>{{ end }}

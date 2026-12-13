@@ -72,7 +72,7 @@
       if (opening && toggle.hasAttribute("data-copy-on-open")) {
         var source = panel.querySelector("code") || panel;
         var label = toggle.querySelector(".pub-toggle-label");
-        var originalLabel = label ? label.textContent : "";
+        var originalLabel = label ? label.dataset.label || label.textContent : "";
         copy(source.textContent || "").then(function (copied) {
           if (label) {
             label.textContent = copied ? labels.copied : labels.failed;

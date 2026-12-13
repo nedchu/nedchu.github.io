@@ -230,6 +230,10 @@ html.dark .pub-toggle {
   background: rgba(var(--color-primary-400), 0.16);
 }
 
+html.dark .pub-toggle:hover {
+  background: rgba(var(--color-primary-400), 0.26);
+}
+
 .pub-toggle::after {
   margin-left: 0.35rem;
   content: "+";
