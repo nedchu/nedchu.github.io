@@ -99,4 +99,6 @@ npx --yes @google/design.md export --format css-vars DESIGN.md   # 导出 CSS �
 
 ## 部署
 
-计划用 GitHub Actions 构建并部署 Pages 产物（源码在 `main`）。仓库 Settings → Pages → Source 需要设为 **GitHub Actions**。旧站仍在 `master`，需要回滚时把 Pages Source 改回 `master` 即可。
+源码在 `main`，由 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) 构建并部署到 GitHub Pages。向 `main` 推送或手动运行 `Deploy Hugo site to GitHub Pages` 工作流即可发布；PR 会先运行同一套构建检查，但只有 `main` 会上传和部署 `public/`。
+
+首次启用时，在仓库 Settings → Pages → Build and deployment 中把 Source 设为 **GitHub Actions**。旧站仍保留在 `master`，需要回滚时可把 Pages Source 改回 `master`。
