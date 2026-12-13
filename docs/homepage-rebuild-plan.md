@@ -2,7 +2,7 @@
 
 > 目标：把 `nedchu.github.io` 从 Wowchemy「Academic」旧址重建为 Hugo + Blowfish v3 的新主页，保留旧链接与 PDF，部署继续走 GitHub Pages。
 > 版本基准（2026-12-11 落地）：Hugo **v0.169.0**（extended，Homebrew 实装）· Blowfish **v3.12.0**（手动安装；主题声明支持 0.169.0–0.172.0）。
-> 进度：**阶段 A / B / C / D 已完成**（源码在 `main`，首个提交 `abd1497`）；E（SEO/性能）、F（部署切 Actions）待做。
+> 进度：**阶段 A / B / C / D 已完成**（源码在 `main`，首个提交 `abd1497`）；F 的 Actions 工作流已加入，待把 Pages Source 切到 GitHub Actions；E（SEO/性能）待做。
 
 ## 1. 现状（已核实的事实）
 
@@ -167,30 +167,15 @@ rm -f config/_default/module.toml           # 手动安装不需要 module.toml
 - 论文页加 `<meta name="citation_*">`（可选，方便 Scholar 抓取）。
 
 ### 阶段 F：部署与切换（~1 小时）
-`.github/workflows/deploy.yml`：
-```yaml
-on:
-  push:
-    branches: [main]
-permissions: { contents: read, pages: write, id-token: write }
-concurrency: { group: pages, cancel-in-progress: true }
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: peaceiris/actions-hugo@v3
-        with: { hugo-version: '0.169.0', extended: true }
-      - run: hugo --gc --minify
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: public }
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment: github-pages
-    steps:
-      - uses: actions/deploy-pages@v4
-```
+
+[`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) 在 `main` 更新时：
+- 固定 Hugo extended 0.169.0 和 Node.js 22；
+- 运行 `node scripts/check-site.mjs`，阻止构建错误、资源缺失和内部死链；
+- 用 Pages 输出的 `base_url` 构建 `public/`；
+- 通过 Pages 官方 artifacts 上传，并部署到 `github-pages` environment。
+
+也支持从 Actions 页面手动触发；只有 `main` 分支会执行部署。
+
 - 手动一步：GitHub 仓库 Settings → Pages → Source = **GitHub Actions**。
 - 验收：push 后 Action 绿；<https://nedchu.github.io> 内容正确；旧 URL（`/publication/sigmod-2024/`、`/sigmod2024.pdf`）逐条 200。
 
@@ -249,4 +234,4 @@ nedchu.github.io/
 2. ✅ 阶段 A：tag `legacy-2024-12-07` 已推远端 + 线上快照；阶段 B：骨架、主题、配置；阶段 C：内容 + 列表页 + 详情页元信息。
 3. ✅ 阶段 D：自定义首页布局、卡片/胶囊按钮、favicon、OG 图、详情页元信息块。
 4. 待办 E：Lighthouse（移动端 ≥ 95）、`citation_*` meta、404/robots/sitemap 复核。
-5. 待办 F：加 `.github/workflows/deploy.yml`，并把 Settings → Pages 的 Source 切到 GitHub Actions。
+5. F：`.github/workflows/deploy.yml` 已加入；待把 Settings → Pages 的 Source 切到 GitHub Actions，然后推送 `main` 并检查首次部署。
