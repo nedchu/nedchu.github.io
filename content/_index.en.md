@@ -5,7 +5,7 @@ description: "Deming CHU — Senior Software Engineer at Ant Group, working on R
 
 ## Biography
 
-I joined [Ant Group](https://www.antgroup.com/) in December 2024 as a Senior Software Engineer. I now work on RAG evaluation and agentic RAG. I built an evaluation loop covering metrics, evaluation sets, and error attribution, and used it to improve RAG and Agentic RAG quality. I also used LLM agents to automate the loop.
+I joined [Ant Group](https://www.antgroup.com/) in December 2024 as a Senior Software Engineer. I work on RAG and agentic RAG, designing algorithms and an evaluation loop covering evaluation-set construction, metric design, error attribution, and optimization validation. I use LLM agents to automate the workflow, making system quality measurable, explainable, and continuously improvable.
 
 Earlier at Ant, I worked on <span class="db"><img src="/img/brands/vsag.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><a href="https://github.com/antgroup/vsag" target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab"><strong>VSAG</strong></a></span>, an open-source trillion-scale vector engine. It powers the in-house vector store and databases: [Hologres](https://www.alibabacloud.com/product/hologres), [OceanBase](https://github.com/oceanbase/oceanbase), [GreptimeDB](https://github.com/GreptimeTeam/greptimedb), [TuGraph](https://github.com/TuGraph-family/tugraph-db), [PolarDB](https://www.alibabacloud.com/product/polardb). We received the T-Star top technical award.
 

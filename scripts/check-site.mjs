@@ -65,6 +65,29 @@ function classContents(html, className) {
   );
 }
 
+function hasProseSection(html, className) {
+  for (const match of html.matchAll(
+    /<section\b([^>]*)>([\s\S]*?)<\/section>/gi,
+  )) {
+    const classMatch = match[1].match(
+      /\bclass\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i,
+    );
+    const classes = (classMatch?.[1] || classMatch?.[2] || classMatch?.[3] || "")
+      .split(/\s+/)
+      .filter(Boolean);
+    const paragraphCount = (match[2].match(/<p(?:\s|>)/gi) || []).length;
+
+    if (
+      classes.includes(className) &&
+      classes.includes("prose") &&
+      paragraphCount >= 2
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function hasOpenPublicationPanel(html) {
   return /\baria-expanded\s*=\s*(?:"true"|'true'|true)(?:\s|>)/i.test(html);
 }
@@ -249,9 +272,9 @@ try {
     failures.push("Chinese publication page does not highlight the site owner");
   }
   if (
-    !/<h1\b[^>]*>\s*Papers\s*<\/h1>/i.test(zhPublications)
+    !/<h1\b[^>]*>\s*论文\s*<\/h1>/i.test(zhPublications)
   ) {
-    failures.push("Chinese publication page heading should be Papers");
+    failures.push("Chinese publication page heading should be 论文");
   }
   if (
     !/<span\b[^>]*\bclass=pub-toggle-label\b[^>]*>\s*abstract\s*<\/span>/i.test(
@@ -365,7 +388,7 @@ try {
   ) {
     failures.push("Chinese homepage heading icons are missing");
   }
-  if (!zhHome.includes("论文请见") || !zhHome.includes(">Papers</a>")) {
+  if (!zhHome.includes("论文请见") || !zhHome.includes(">论文</a>")) {
     failures.push("Chinese homepage is missing the all-publications link");
   }
   if (
@@ -377,10 +400,7 @@ try {
   if (!zhHome.includes("简介") || zhHome.includes("个人简介")) {
     failures.push("Chinese homepage biography heading should be 简介");
   }
-  if (
-    !zhHome.includes("我兼职在中福会少年宫教了很多年小朋友") ||
-    zhHome.includes("misc-list")
-  ) {
+  if (!hasProseSection(zhHome, "home-misc") || zhHome.includes("misc-list")) {
     failures.push("Chinese Misc section is not rendered as prose");
   }
 
@@ -409,10 +429,7 @@ try {
   ) {
     failures.push("English homepage is missing Google Scholar");
   }
-  if (
-    !enHome.includes("I am a part-time teacher") ||
-    enHome.includes("misc-list")
-  ) {
+  if (!hasProseSection(enHome, "home-misc") || enHome.includes("misc-list")) {
     failures.push("English Misc section is not rendered as prose");
   }
 
