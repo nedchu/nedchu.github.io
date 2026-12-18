@@ -1,6 +1,6 @@
 home:
   all_publications_lead: "论文请见 "
-  all_publications_link: "Papers"
+  all_publications_link: "论文"
   all_publications_join: " 或 "
   all_publications_tail: "。"
 
@@ -23,7 +23,7 @@ not_found:
   heading: "找不到网页"
   message: "你访问的页面不存在或已经移动。"
   home: "首页"
-  publications: "Papers"
+  publications: "论文"
 
 nav:
   main_menu: "主菜单"

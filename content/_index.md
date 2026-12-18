@@ -1,13 +1,13 @@
 ---
 title: "储德明"
-description: "储德明——蚂蚁集团高级软件工程师，专注 RAG、Agentic RAG 与 LLM 系统评测。"
+description: "储德明——蚂蚁集团高级研发工程师，专注 RAG、Agentic RAG 与 LLM 系统评测。"
 aliases:
   - /about/
 ---
 
 ## 简介
 
-2024 年 12 月，我加入[蚂蚁集团](https://www.antgroup.com/)，任高级研发工程师。目前聚焦 RAG 评测与 Agentic RAG。我搭建了 RAG 评测闭环：定义指标、构建评测集、分析错误归因，再据此优化 RAG 与 Agentic RAG 的效果，并用 LLM Agent 自动化这一流程。
+2024 年 12 月，我加入[蚂蚁集团](https://www.antgroup.com/)，任高级研发工程师。我聚焦 RAG 与 Agentic RAG，既设计算法，也搭建评测闭环：从评测集构建、指标定义、错误归因到优化验证，并用 LLM Agent 自动化其中的流程，让系统效果可衡量、可解释、可持续改进。
 
 此前，我在蚂蚁研发开源向量引擎 <span class="db"><img src="/img/brands/vsag.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><a href="https://github.com/antgroup/vsag" target="_blank" rel="noreferrer" data-new-tab-note="在新标签页中打开">VSAG</a></span>，万亿级向量基座，支撑内部向量库及 [Hologres](https://www.alibabacloud.com/product/hologres)、[OceanBase](https://github.com/oceanbase/oceanbase)、[GreptimeDB](https://github.com/GreptimeTeam/greptimedb)、[TuGraph](https://github.com/TuGraph-family/tugraph-db)、[PolarDB](https://www.alibabacloud.com/product/polardb) 等外部数据库产品，团队获 T-Star 最高技术奖。
 

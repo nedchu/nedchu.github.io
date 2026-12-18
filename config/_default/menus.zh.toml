@@ -6,6 +6,6 @@
   weight = 10
 
 [[main]]
-  name = "Papers"
+  name = "论文"
   pageRef = "publication"
   weight = 20
