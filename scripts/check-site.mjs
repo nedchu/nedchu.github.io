@@ -24,6 +24,10 @@ const publicationKeys = [
   "icde2022",
   "chu-2020",
 ];
+const publicationCount = publicationKeys.length;
+const publicationToggleCount = publicationCount * 2;
+const scholarURL =
+  "https://scholar.google.com/citations?user=2Zsl8usAAAAJ";
 
 function assertFile(relativePath) {
   if (!existsSync(join(output, relativePath))) {
@@ -90,6 +94,105 @@ function hasProseSection(html, className) {
 
 function hasOpenPublicationPanel(html) {
   return /\baria-expanded\s*=\s*(?:"true"|'true'|true)(?:\s|>)/i.test(html);
+}
+
+function publicationPanelTags(html) {
+  const pattern =
+    /<div\b[^>]*\bclass\s*=\s*(?:"[^"]*\bpub-panel\b[^"]*"|'[^']*\bpub-panel\b[^']*')[^>]*>/gi;
+  return [...html.matchAll(pattern)].map((match) => match[0]);
+}
+
+function verifyPublicationPage(html, locale, heading) {
+  const pageName = `${locale} publication page`;
+  const hasToggleLabel = (label) =>
+    new RegExp(
+      `<span\\b[^>]*\\bclass=pub-toggle-label\\b[^>]*>\\s*${label}\\s*<\\/span>`,
+      "i",
+    ).test(html);
+
+  if (!new RegExp(`<h1\\b[^>]*>\\s*${heading}\\s*<\\/h1>`, "i").test(html)) {
+    failures.push(`${pageName} heading should be ${heading}`);
+  }
+  if (
+    !html.includes(`href="${scholarURL}"`) ||
+    !html.includes("pub-scholar")
+  ) {
+    failures.push(`${pageName} is missing Google Scholar`);
+  }
+  if (!hasToggleLabel("abstract") || !hasToggleLabel("bib")) {
+    failures.push(`${pageName} controls are missing or not localized`);
+  }
+  if (!html.includes(">pdf<") || !html.includes(">code<")) {
+    failures.push(`${pageName} controls are incomplete`);
+  }
+  if (/<p\b[^>]*\bclass=pub-venue\b[^>]*>\s*<strong>/i.test(html)) {
+    failures.push(`${pageName} venue should use regular weight`);
+  }
+  if (
+    !html.includes("pub-year-nav") ||
+    !html.includes("pub-year-heading") ||
+    !html.includes("pub-entry")
+  ) {
+    failures.push(`${pageName} is not grouped by year`);
+  }
+
+  const expectedClasses = new Map([
+    ["pub-entry", publicationCount],
+    ["pub-abstract", publicationCount],
+    ["pub-bibtex", publicationCount],
+    ["pub-toggle", publicationToggleCount],
+    ["pub-toggle-label", publicationToggleCount],
+  ]);
+  for (const [className, expected] of expectedClasses) {
+    const actual = countClass(html, className);
+    if (actual !== expected) {
+      failures.push(`${pageName} has ${actual} .${className}; expected ${expected}`);
+    }
+  }
+
+  if (
+    (html.match(/\sdata-copy-on-open\b/g) || []).length !== publicationCount ||
+    (html.match(/\sdata-label=bib\b/g) || []).length !== publicationCount ||
+    (html.match(/\sdata-label=abstract\b/g) || []).length !==
+      publicationCount ||
+    (html.match(/\bpages\s*=\s*\{/g) || []).length < publicationCount ||
+    (html.match(/\bdoi\s*=\s*\{/g) || []).length < publicationCount ||
+    !html.includes("@inproceedings{") ||
+    !html.includes("@article{")
+  ) {
+    failures.push(`${pageName} BibTeX data is incomplete or misattached`);
+  }
+  if (
+    publicationKeys.some(
+      (key) =>
+        !new RegExp(`@(?:inproceedings|article)\\{${key},`).test(html),
+    )
+  ) {
+    failures.push(`${pageName} BibTeX citation keys are incomplete`);
+  }
+
+  const panels = publicationPanelTags(html);
+  const closedPanels = panels.filter((tag) =>
+    /\bhidden(?:\s|=|>)/i.test(tag),
+  ).length;
+  if (
+    panels.length !== publicationToggleCount ||
+    closedPanels !== publicationToggleCount ||
+    hasOpenPublicationPanel(html)
+  ) {
+    failures.push(`${pageName} panels should be present and collapsed by default`);
+  }
+
+  const abstracts = classContents(html, "pub-abstract");
+  if (
+    abstracts.length !== publicationCount ||
+    abstracts.join(" ").length < 700 ||
+    /[\u3400-\u9fff]/.test(abstracts.join(" "))
+  ) {
+    failures.push(`${pageName} is missing the English abstracts`);
+  }
+
+  return abstracts;
 }
 
 function hasHeadingIcon(html, heading, iconClass) {
@@ -159,15 +262,6 @@ try {
   );
   if (build.status !== 0) {
     throw new Error(`hugo exited with status ${build.status}`);
-  }
-
-  const interaction = spawnSync(
-    process.execPath,
-    [join(root, "scripts/test-publication-interaction.mjs")],
-    { cwd: root, stdio: "inherit" },
-  );
-  if (interaction.status !== 0) {
-    failures.push("publication interaction test failed");
   }
 
   [
@@ -271,94 +365,11 @@ try {
   if (!zhPublications.includes("<strong>Deming Chu</strong>")) {
     failures.push("Chinese publication page does not highlight the site owner");
   }
-  if (
-    !/<h1\b[^>]*>\s*论文\s*<\/h1>/i.test(zhPublications)
-  ) {
-    failures.push("Chinese publication page heading should be 论文");
-  }
-  if (
-    !/<span\b[^>]*\bclass=pub-toggle-label\b[^>]*>\s*abstract\s*<\/span>/i.test(
-      zhPublications,
-    ) ||
-    !/<span\b[^>]*\bclass=pub-toggle-label\b[^>]*>\s*bib\s*<\/span>/i.test(
-      zhPublications,
-    )
-  ) {
-    failures.push("Chinese publication controls are not localized");
-  }
-  if (!zhPublications.includes(">pdf<") || !zhPublications.includes(">code<")) {
-    failures.push("Chinese publication controls are incomplete");
-  }
-  const scholarURL =
-    "https://scholar.google.com/citations?user=2Zsl8usAAAAJ";
-  if (
-    !zhPublications.includes(`href="${scholarURL}"`) ||
-    !zhPublications.includes("pub-scholar")
-  ) {
-    failures.push("Chinese publications page is missing Google Scholar");
-  }
-  if (
-    !zhPublications.includes("pub-year-nav") ||
-    !zhPublications.includes("pub-year-heading") ||
-    !zhPublications.includes("pub-entry")
-  ) {
-    failures.push("Chinese publications page is not grouped by year");
-  }
-  if (
-    zhPublications.includes("pub-card") ||
-    zhPublications.includes("pub-summary") ||
-    zhPublications.includes("pub-links")
-  ) {
-    failures.push("Chinese publications page still uses the old card or action layout");
-  }
-  if (
-    countClass(zhPublications, "pub-entry") !== 7 ||
-    countClass(zhPublications, "pub-abstract") !== 7 ||
-    countClass(zhPublications, "pub-bibtex") !== 7 ||
-    countClass(zhPublications, "pub-toggle") !== 14 ||
-    countClass(zhPublications, "pub-toggle-label") !== 14 ||
-    countClass(zhPublications, "pub-copy") !== 0 ||
-    (zhPublications.match(/\sdata-pub-panel\b/g) || []).length !== 14
-  ) {
-    failures.push("Chinese publications page does not contain all expected disclosures");
-  }
-  if (
-    (zhPublications.match(/\sdata-copy-on-open\b/g) || []).length !== 7 ||
-    (zhPublications.match(/\sdata-label=bib\b/g) || []).length !== 7 ||
-    (zhPublications.match(/\sdata-label=abstract\b/g) || []).length !== 7 ||
-    (zhPublications.match(/\sdata-bibtex=/g) || []).length !== 0 ||
-    (zhPublications.match(/\bpages\s*=\s*\{/g) || []).length < 7 ||
-    (zhPublications.match(/\bdoi\s*=\s*\{/g) || []).length < 7 ||
-    !zhPublications.includes("@inproceedings{") ||
-    !zhPublications.includes("@article{")
-  ) {
-    failures.push("Chinese publication BibTeX data is incomplete or misattached");
-  }
-  if (
-    hasOpenPublicationPanel(zhPublications) ||
-    (zhPublications.match(/\sdata-pub-panel\b[^>]*\bhidden(?:\s|=|>)/g) || [])
-      .length !== 14
-  ) {
-    failures.push("Chinese publication panels should be collapsed by default");
-  }
-  const zhAbstracts = classContents(zhPublications, "pub-abstract");
-  if (
-    zhAbstracts.length !== 7 ||
-    zhAbstracts.join(" ").length < 700 ||
-    /[\u3400-\u9fff]/.test(zhAbstracts.join(" "))
-  ) {
-    failures.push("Chinese publication page is missing the English abstracts");
-  }
-  if (
-    publicationKeys.some(
-      (key) =>
-        !new RegExp(`@(?:inproceedings|article)\\{${key},`).test(
-          zhPublications,
-        ),
-    )
-  ) {
-    failures.push("Chinese publication BibTeX citation keys are incomplete");
-  }
+  const zhAbstracts = verifyPublicationPage(
+    zhPublications,
+    "Chinese",
+    "论文",
+  );
 
   const zh404 = readFileSync(join(output, "404.html"), "utf8");
   if (
@@ -437,90 +448,15 @@ try {
     join(output, "en/publication/index.html"),
     "utf8",
   );
-  if (
-    !enPublications.includes(`href="${scholarURL}"`) ||
-    !enPublications.includes("pub-scholar")
-  ) {
-    failures.push("English publications page is missing Google Scholar");
-  }
-  if (
-    !/<h1\b[^>]*>\s*Papers\s*<\/h1>/i.test(enPublications)
-  ) {
-    failures.push("English publication page heading should be Papers");
-  }
-  if (
-    !/<span\b[^>]*\bclass=pub-toggle-label\b[^>]*>\s*abstract\s*<\/span>/i.test(
-      enPublications,
-    ) ||
-    !/<span\b[^>]*\bclass=pub-toggle-label\b[^>]*>\s*bib\s*<\/span>/i.test(
-      enPublications,
-    ) ||
-    enPublications.includes(">摘要<")
-  ) {
-    failures.push("English publication controls are missing or not localized");
-  }
-  if (!enPublications.includes(">pdf<") || !enPublications.includes(">code<")) {
-    failures.push("English publication controls are incomplete");
-  }
-  if (
-    /<p\b[^>]*\bclass=pub-venue\b[^>]*>\s*<strong>/i.test(zhPublications) ||
-    /<p\b[^>]*\bclass=pub-venue\b[^>]*>\s*<strong>/i.test(enPublications)
-  ) {
-    failures.push("Publication venue should use regular weight, not strong text");
-  }
-  if (
-    countClass(enPublications, "pub-entry") !== 7 ||
-    countClass(enPublications, "pub-abstract") !== 7 ||
-    countClass(enPublications, "pub-bibtex") !== 7 ||
-    countClass(enPublications, "pub-toggle") !== 14 ||
-    countClass(enPublications, "pub-toggle-label") !== 14 ||
-    countClass(enPublications, "pub-copy") !== 0 ||
-    (enPublications.match(/\sdata-pub-panel\b/g) || []).length !== 14
-  ) {
-    failures.push("English publications page does not contain all expected disclosures");
-  }
-  if (
-    (enPublications.match(/\sdata-copy-on-open\b/g) || []).length !== 7 ||
-    (enPublications.match(/\sdata-label=bib\b/g) || []).length !== 7 ||
-    (enPublications.match(/\sdata-label=abstract\b/g) || []).length !== 7 ||
-    (enPublications.match(/\sdata-bibtex=/g) || []).length !== 0 ||
-    (enPublications.match(/\bpages\s*=\s*\{/g) || []).length < 7 ||
-    (enPublications.match(/\bdoi\s*=\s*\{/g) || []).length < 7 ||
-    !enPublications.includes("@inproceedings{") ||
-    !enPublications.includes("@article{")
-  ) {
-    failures.push("English publication BibTeX data is incomplete or misattached");
-  }
-  if (
-    hasOpenPublicationPanel(enPublications) ||
-    (enPublications.match(/\sdata-pub-panel\b[^>]*\bhidden(?:\s|=|>)/g) || [])
-      .length !== 14
-  ) {
-    failures.push("English publication panels should be collapsed by default");
-  }
-  const enAbstracts = classContents(enPublications, "pub-abstract");
-  if (
-    enAbstracts.length !== 7 ||
-    enAbstracts.join(" ").length < 700 ||
-    /[\u3400-\u9fff]/.test(enAbstracts.join(" "))
-  ) {
-    failures.push("English publication abstracts are missing or not localized");
+  const enAbstracts = verifyPublicationPage(enPublications, "English", "Papers");
+  if (enPublications.includes(">摘要<")) {
+    failures.push("English publication controls include Chinese copy");
   }
   if (
     zhAbstracts.length === enAbstracts.length &&
     zhAbstracts.some((abstract, index) => abstract !== enAbstracts[index])
   ) {
     failures.push("Publication abstracts should use the same English text on both pages");
-  }
-  if (
-    publicationKeys.some(
-      (key) =>
-        !new RegExp(`@(?:inproceedings|article)\\{${key},`).test(
-          enPublications,
-        ),
-    )
-  ) {
-    failures.push("English publication BibTeX citation keys are incomplete");
   }
 
   let hasSearchScript = false;

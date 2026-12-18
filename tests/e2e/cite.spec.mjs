@@ -77,6 +77,47 @@ test.describe("Cite browser regression", () => {
     await expect.poll(() => normalizedClipboardText(page)).toBe(source);
   });
 
+  test("keeps the latest copy feedback when reopened before reset", async ({
+    page,
+  }) => {
+    await page.clock.install({ time: new Date("2025-01-01T00:00:00Z") });
+    await page.goto("/publication/");
+    await page.clock.pauseAt(new Date("2025-01-01T00:00:01Z"));
+
+    const button = bibtexButton(page);
+    const panel = page.locator(`#${BIBTEX_ID}`);
+    const label = button.locator(".pub-toggle-label");
+
+    await button.click();
+    await expectBibtexPanel(page, button, panel);
+    await expect(button).toHaveAttribute("data-copy-state", "success");
+    await expect(label).toHaveText("已复制");
+    const source = (await panel.locator("code").textContent()).trim();
+
+    await page.clock.runFor(1000);
+    await button.click();
+    await expect(button).toHaveAttribute("aria-expanded", "false");
+    const sentinel = "clipboard-reset-before-second-copy";
+    await page.evaluate((value) => navigator.clipboard.writeText(value), sentinel);
+    expect(await normalizedClipboardText(page)).toBe(sentinel);
+
+    await button.click();
+    await expectBibtexPanel(page, button, panel);
+    await expect.poll(() => normalizedClipboardText(page)).toBe(source);
+    await expect(button).toHaveAttribute("data-copy-state", "success");
+    await expect(label).toHaveText("已复制");
+
+    // The first copy timer would fire here if reopening had not canceled it.
+    await page.clock.runFor(500);
+    await expect(button).toHaveAttribute("data-copy-state", "success");
+    await expect(label).toHaveText("已复制");
+
+    // Only the second copy operation decides when the latest state resets.
+    await page.clock.runFor(1100);
+    await expect(label).toHaveText("bib");
+    expect(await button.getAttribute("data-copy-state")).toBeNull();
+  });
+
   test("opens the abstract without changing the clipboard", async ({ page }) => {
     await page.goto("/publication/");
     const button = abstractButton(page);
