@@ -2,7 +2,10 @@
    传入 dict：pub（data/publications.yaml 的一条记录）。 */}}
 {{ $pub := .pub }}
 {{ $title := $pub.title | plainify }}
-{{ $bibtex := partial "publication/bibtex.html" (dict "pub" $pub) }}
+{{ if not $pub.bibtex }}
+  {{ errorf "publication %s is missing required bibtex" $pub.key }}
+{{ end }}
+{{ $bibtex := $pub.bibtex }}
 {{ $pdfLabel := i18n "publication.pdf" }}
 {{ $codeLabel := i18n "publication.code" }}
 {{ $slidesLabel := i18n "publication.slides" }}
@@ -50,7 +53,6 @@
   <div
     class="pub-panel pub-panel--bibtex"
     id="bibtex-{{ $pub.key }}"
-    data-pub-panel
     hidden>
     <pre class="pub-bibtex"><code>{{ $bibtex }}</code></pre>
   </div>
@@ -58,7 +60,6 @@
     <div
       class="pub-panel pub-abstract"
       id="abstract-{{ $pub.key }}"
-      data-pub-panel
       hidden>{{ . | markdownify }}</div>
   {{ end }}
 </div>

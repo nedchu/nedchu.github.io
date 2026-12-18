@@ -2,3 +2,14 @@
 colorScheme = "burufugu"
 defaultAppearance = "dark"
 defaultSocialImage = "/img/og.png" # used as default for social media sharing (Open Graph and Twitter)
+
+[author]
+  publicationName = "Deming Chu"
+  email = "ned.deming.chu@gmail.com"
+  image = "img/author.jpg"
+  imageQuality = 96
+  links = [
+    { github = "https://github.com/nedchu" },
+    { google-scholar = "https://scholar.google.com/citations?user=2Zsl8usAAAAJ" },
+    { email = "mailto:ned.deming.chu@gmail.com" },
+  ]
