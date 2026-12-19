@@ -460,26 +460,16 @@ try {
   }
 
   let hasSearchScript = false;
-  let hasPublicationToggleScript = false;
   for (const file of readdirSync(join(output, "js"))) {
     if (!extname(file).endsWith(".js")) continue;
     const source = readFileSync(join(output, "js", file), "utf8");
     if (source.includes("Search index request failed")) hasSearchScript = true;
-    if (
-      source.includes("[data-pub-toggle]") &&
-      source.includes("data-copy-on-open")
-    ) {
-      hasPublicationToggleScript = true;
-    }
     if (source.includes("window.Fuse")) {
       failures.push(`Fuse is still bundled in js/${file}`);
     }
   }
   if (hasSearchScript) {
     failures.push("search script should not be published");
-  }
-  if (!hasPublicationToggleScript) {
-    failures.push("publication toggle/copy script is missing from the JS bundle");
   }
 
   verifyInternalLinks();

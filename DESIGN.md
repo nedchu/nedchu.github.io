@@ -60,6 +60,11 @@ typography:
     fontSize: 0.9rem
     fontWeight: 400
     lineHeight: 1.55
+  code:
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace"
+    fontSize: 0.8rem
+    fontWeight: 400
+    lineHeight: 1.55
   label:
     fontFamily: "system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: 0.9rem
@@ -155,11 +160,11 @@ Pills (`999px`) are used by the hero portrait, publication action chips, and the
 
 ## Motion & Micro-interaction
 
-Short and functional. Links gain an underline, and the Cite action fills with the primary accent, adds a check mark, and flips to `Copied` for 1.5s. Everything else is static — the hero does not animate on load. No entrance animations, no parallax.
+Short and functional. Links gain an underline. Selecting BibTeX expands its panel and copies the verified entry; its action chip fills with the primary accent, adds a check mark, and flips to `Copied` for 1.5s. Selecting an abstract only reveals its panel and never changes the clipboard. Everything else is static — the hero does not animate on load. No entrance animations, no parallax.
 
-The scale is deliberately short: `3.5 / 2.25` for the serif name, `1.125` for the hero role line, `1.4` for section headings, `1.125 / 1.4` for publication titles, then `1 / 0.9 / 0.85 / 0.8` for body, small, meta and caption. Intermediate sizes were removed rather than tolerated — `0.875`, `0.8125`, `0.95` and `0.78` all used to exist and were indistinguishable at reading distance.
+The scale is deliberately short: `3.5 / 2.25` for the serif name, `1.125` for the hero role line, `1.4` for section headings, `1.125 / 1.4` for publication titles, then `1 / 0.9 / 0.85 / 0.8` for body, small/meta and BibTeX code. Publication action labels use the existing `0.85rem` meta style; the code inside the BibTeX panel uses a dedicated `0.8rem` monospace style. Intermediate sizes were removed rather than tolerated — `0.875`, `0.8125`, `0.95`, `0.78` and `0.75` are not part of the scale.
 
-Keyboard focus is always visible: a 2px ring in primary (`primary-400` in dark) with a 2px offset, applied to links and buttons. `prefers-reduced-motion: reduce` removes the remaining color transitions.
+Keyboard focus is always visible: a 2px ring in primary (`primary-400` in dark) with a 2px offset, applied to links and buttons. `prefers-reduced-motion: reduce` removes the remaining color and menu transitions on links, buttons and menu toggles.
 
 ## Voice & Content Strategy
 
@@ -173,12 +178,14 @@ First person, factual, past tense for shipped work. Sentences name the technique
 - **Hero** — a two-column band: a 200px circular portrait with a primary ring on the left; the language's name (Newsreader 500, or Noto Serif SC for Chinese, `3.5rem`), role line, and social links on the right. Below `640px` it stacks, portrait first.
 - **Publication year navigation** (`pub-year-nav`) — a compact row of year links directly below the publications-page heading. It links to the matching year groups in the archive.
 - **Publication entry** (`pub-entry`) — a single-column, archive-style record separated by hairlines. A closed record reads as linked title, author list, venue, then a clearly separated action-chip row led by BibTeX and the abstract. Titles and authors use the `text.ink` hierarchy; the venue line uses regular-weight `text.muted`, and resource labels stay lowercase and identical across both languages so the paper identity scans first.
-- **Publication disclosure** (`pub-toggle` / `pub-panel`) — the BibTeX and abstract labels stay in their original places in the action row. Both editions show the paper's official English abstract. Selecting one reveals a subdued neutral panel below the entry without moving either label; the disclosed panels remain collapsed by default and expose `aria-expanded` state to assistive technology.
+- **Publication disclosure** (`pub-toggle` / `pub-panel`) — the BibTeX and abstract labels stay in their original places in the action row. Both editions show the paper's official English abstract. Selecting BibTeX reveals a subdued neutral panel and copies the verified entry; selecting an abstract only reveals the panel and leaves the clipboard untouched. Within a publication entry the disclosures are mutually exclusive: opening one collapses the other and updates both `aria-expanded` states. The disclosed panels remain collapsed by default and expose their state to assistive technology. Each visible label is paired with the paper title in its accessible name so repeated controls remain distinguishable.
+- **Publication actions** (`pub-actions`) — compact desktop pills use the `0.85rem` meta size and a `2rem` minimum height; on phone-width layouts every action reaches `2.75rem` so the row remains comfortable to tap while wrapping naturally.
 - **Google Scholar link** (`pub-scholar`) — a secondary external link directly below the page title (“论文” in Chinese, `Papers` in English). Repeated brackets remain decorative through CSS so the link reads as `[Google Scholar]` visually while its accessible name stays clean; it uses the standard link colors and a `44px` hit area.
-- **BibTeX copy** (`bib` toggle) — opening the BibTeX panel also copies its verified entry to the clipboard. Success fills the compact action chip with the primary accent, adds a check mark, and briefly reports `Copied`; an `aria-live` region announces it for assistive technology. The abstract toggle only reveals and hides its panel.
+- **BibTeX copy** (`bib` toggle) — opening the BibTeX panel copies its verified entry to the clipboard. Success fills the compact action chip with the primary accent, adds a check mark, and briefly reports `Copied` for 1.5s; an `aria-live` region announces it for assistive technology. The abstract toggle only reveals and hides its panel.
 - **Publications sentence** (`home-more`) — a restrained, left-aligned sentence after the biography at the `body` size. The short inline links point to the publications index and Google Scholar; the homepage does not repeat publication records.
 - **Section heading glyph** (`heading-icon`) — 22px Lucide line icon in primary, sitting before each `h2` on the homepage.
-- **Social links** — 18px icons inside 44px hit areas, so touch targets clear WCAG 2.5.8 without changing the glyph size.
+- **Main navigation** — the current page is marked through `aria-current="page"` and a restrained underline in the link color; opening a page does not depend on a later hover or focus state to reveal where the visitor is.
+- **Social links** — 24px icons inside 44px hit areas. Their default glyph color uses the muted text tokens at full opacity so the icons remain quiet without falling below the 3:1 non-text contrast threshold; hover moves them to the link color.
 - **Links** — `primary-text` in light mode, `primary-light` in dark; underline on hover only. Publication titles link to the PDF but inherit the text color until hover, so the archive does not become a wall of blue links.
 - **Selection** — accent at 22% opacity behind selected text.
 - **404 page** (`error-404`) — an accessible error state with an uppercase status label, a `2.25rem` heading, one restrained explanatory sentence, and Home / Publications actions. A display-sized numeral is rendered in the neutral text color at low opacity as a watermark and hidden from assistive technology. Both action pills are at least 44px tall and wrap below one another when needed.
@@ -187,7 +194,7 @@ First person, factual, past tense for shipped work. Sentences name the technique
 
 - **Do** keep the page's own chrome neutral and let brand marks carry color.
 - **Do** keep brand marks tied to the hero identity, the key project, and the schools; name other products as text links.
-- **Do** keep icon hit areas at 44px even when the glyph is 18px.
+- **Do** keep icon and navigation hit areas at 44px without enlarging the visible glyph.
 - **Don't** introduce a second accent hue; the coral secondary is available but deliberately unused.
 - **Don't** tint the dark background back toward indigo; it was the source of muddy crests.
 - **Don't** attach a logo to every vendor or database name in running prose.

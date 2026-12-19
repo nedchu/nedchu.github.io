@@ -69,21 +69,24 @@
   </nav>
 {{ end }}
 
-{{ if .Site.Params.highlightCurrentMenuArea }}
-  <script>
-    (function () {
-      var mainmenu = document.querySelector(".main-menu");
-      if (!mainmenu) return;
+<script>
+  (function () {
+    var mainmenu = document.querySelector(".main-menu");
+    if (!mainmenu) return;
 
-      var path = window.location.pathname;
-      var links = mainmenu.querySelectorAll('a[href="' + path + '"]');
+    function normalizedPath(path) {
+      return path.length > 1 ? path.replace(/\/+$/, "") : path;
+    }
 
-      links.forEach(function (link) {
-        var targets = link.querySelectorAll("span");
-        targets.forEach(function (el) {
-          el.classList.add("active");
-        });
-      });
-    })();
-  </script>
-{{ end }}
+    var currentPath = normalizedPath(window.location.pathname);
+    mainmenu.querySelectorAll("nav a[href]").forEach(function (link) {
+      if (
+        link.origin !== window.location.origin ||
+        normalizedPath(link.pathname) !== currentPath
+      ) {
+        return;
+      }
+      link.setAttribute("aria-current", "page");
+    });
+  })();
+</script>

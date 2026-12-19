@@ -12,7 +12,6 @@
 {{ $videoLabel := i18n "publication.video" }}
 {{ $abstractLabel := i18n "publication.abstract" }}
 {{ $bibtexLabel := i18n "publication.bibtex" }}
-{{ $bibtexFullLabel := i18n "publication.bibtex_full" }}
 {{ $opensNewTab := i18n "article.opens_new_tab" }}
 {{ $abstract := "" }}
 {{ with $pub.abstract }}
@@ -30,9 +29,9 @@
     data-pub-toggle
     data-copy-on-open
     aria-expanded="false"
-    aria-controls="bibtex-{{ $pub.key }}"
-    aria-label="{{ $bibtexFullLabel }}">
+    aria-controls="bibtex-{{ $pub.key }}">
     <span class="pub-toggle-label" data-label="{{ $bibtexLabel }}">{{ $bibtexLabel }}</span>
+    <span class="sr-only">: {{ $title }}</span>
   </button>
   {{ with $abstract }}
     <button
@@ -42,6 +41,7 @@
       aria-expanded="false"
       aria-controls="abstract-{{ $pub.key }}">
       <span class="pub-toggle-label" data-label="{{ $abstractLabel }}">{{ $abstractLabel }}</span>
+      <span class="sr-only">: {{ $title }}</span>
     </button>
   {{ end }}
   {{ with $pub.pdf }}<a href="{{ . }}" target="_blank" rel="noopener" aria-label="{{ printf "%s: %s (%s)" $pdfLabel $title $opensNewTab }}">{{ $pdfLabel }}</a>{{ end }}

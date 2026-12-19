@@ -69,6 +69,22 @@
       panel.hidden = !panel.hidden;
       toggle.setAttribute("aria-expanded", String(!panel.hidden));
 
+      if (opening) {
+        var entry = toggle.closest(".pub-entry");
+        var siblings = entry
+          ? entry.querySelectorAll("[data-pub-toggle]")
+          : [];
+        siblings.forEach(function (sibling) {
+          if (sibling === toggle) return;
+          var siblingPanel = document.getElementById(
+            sibling.getAttribute("aria-controls") || "",
+          );
+          if (!siblingPanel || siblingPanel.hidden) return;
+          siblingPanel.hidden = true;
+          sibling.setAttribute("aria-expanded", "false");
+        });
+      }
+
       if (opening && toggle.hasAttribute("data-copy-on-open")) {
         var source = panel.querySelector("code") || panel;
         var label = toggle.querySelector(".pub-toggle-label");

@@ -138,6 +138,37 @@ test.describe("Cite browser regression", () => {
     await expect(panel).toBeHidden();
   });
 
+  test("keeps BibTeX and abstract panels exclusive within a publication", async ({
+    page,
+  }) => {
+    await page.goto("/publication/");
+    const bibButton = bibtexButton(page);
+    const bibPanel = page.locator(`#${BIBTEX_ID}`);
+    const abstractBtn = abstractButton(page);
+    const abstractPanel = page.locator(`#${ABSTRACT_ID}`);
+
+    await expect(bibPanel).toBeHidden();
+    await expect(abstractPanel).toBeHidden();
+
+    await abstractBtn.click();
+    await expect(abstractBtn).toHaveAttribute("aria-expanded", "true");
+    await expect(abstractPanel).toBeVisible();
+    await expect(bibButton).toHaveAttribute("aria-expanded", "false");
+    await expect(bibPanel).toBeHidden();
+
+    await bibButton.click();
+    await expect(bibButton).toHaveAttribute("aria-expanded", "true");
+    await expect(bibPanel).toBeVisible();
+    await expect(abstractBtn).toHaveAttribute("aria-expanded", "false");
+    await expect(abstractPanel).toBeHidden();
+
+    await abstractBtn.click();
+    await expect(abstractBtn).toHaveAttribute("aria-expanded", "true");
+    await expect(abstractPanel).toBeVisible();
+    await expect(bibButton).toHaveAttribute("aria-expanded", "false");
+    await expect(bibPanel).toBeHidden();
+  });
+
   test("uses the English copy announcement", async ({ page }) => {
     await page.goto("/en/publication/");
     const button = bibtexButton(page);

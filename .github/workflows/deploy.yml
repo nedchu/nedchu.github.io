@@ -35,6 +35,9 @@ jobs:
           hugo-version: "0.169.0"
           extended: true
 
+      - name: Validate design specification
+        run: npx --yes @google/design.md@0.5.0 lint DESIGN.md
+
       - name: Check site
         run: node scripts/check-site.mjs
 
