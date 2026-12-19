@@ -15,7 +15,7 @@ Deming CHU（储德明）的个人主页，使用 Hugo 和 [Blowfish](https://bl
 hugo server                   # http://localhost:1313
 hugo --gc --minify            # 生产构建到 public/
 node scripts/check-site.mjs   # 检查 alias、资源、页面内容和内部链接
-npm run test:e2e              # 运行 Cite 浏览器回归测试
+npm run test:e2e              # 运行交互与无障碍浏览器回归测试
 ```
 
 `hugo` 负责构建站点，常规构建不需要 Node。`check-site` 用来检查站内链接和资源，需要 Node.js 18+；浏览器测试需要 Node.js 22 和 Playwright。
@@ -34,7 +34,7 @@ macOS 如果已经安装 Google Chrome，可以跳过浏览器下载并直接运
 PLAYWRIGHT_CHANNEL=chrome npm run test:e2e
 ```
 
-浏览器测试会启动本地 Hugo 服务，覆盖 Cite 的展开、剪贴板复制、屏幕阅读器通知、中英文文案和复制失败 fallback。CI 使用固定版本的 Playwright Chromium，并在失败时保存 trace 和截图。
+浏览器测试会启动本地 Hugo 服务，覆盖 Cite 的展开、直接复制、面板互斥、屏幕阅读器通知、中英文文案和复制失败 fallback，以及导航当前状态、44px 触控命中区与重叠、320px 英文页头、减少动画和 404 阅读列。CI 使用固定版本的 Playwright Chromium，并在失败时保存 trace 和截图。
 
 ## 主要目录
 
@@ -70,10 +70,10 @@ PLAYWRIGHT_CHANNEL=chrome npm run test:e2e
 
 配色、字号、间距和组件规则都记在 [DESIGN.md](DESIGN.md)，格式采用 Google 的 [design.md](https://github.com/google-labs-code/design.md)。改设计时先更新 `DESIGN.md`，再改 CSS。CSS 里的每个颜色都要注明对应 token，token 之外不要再加新颜色。
 
-需要校验时使用一次性的 npx：
+需要校验时使用与 CI 相同的固定版本：
 
 ```bash
-npx --yes @google/design.md lint DESIGN.md
+npx --yes @google/design.md@0.5.0 lint DESIGN.md
 ```
 
 目前校验结果是 0 error / 0 warning。
@@ -91,6 +91,6 @@ npx --yes @google/design.md lint DESIGN.md
 
 ## 部署
 
-源码位于 `main`，由 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) 构建并部署到 GitHub Pages。向 `main` 推送或手动运行 `Deploy Hugo site to GitHub Pages` 工作流即可发布。PR 会运行构建检查和 Cite 浏览器回归，但只有 `main` 会上传和部署 `public/`。
+源码位于 `main`，由 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) 构建并部署到 GitHub Pages。向 `main` 推送或手动运行 `Deploy Hugo site to GitHub Pages` 工作流即可发布。PR 会运行设计规范校验、构建检查和交互与无障碍浏览器回归，但只有 `main` 会上传和部署 `public/`。
 
 首次启用时，在仓库 Settings → Pages → Build and deployment 中把 Source 设为 GitHub Actions。旧站仍保留在 `master`；需要回滚时，把 Pages Source 改回 `master`。

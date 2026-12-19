@@ -24,8 +24,6 @@
     - Peng Cheng
   pdf: "https://arxiv.org/pdf/2503.17911"
   code: "https://github.com/antgroup/vsag"
-  slides: ""
-  video: ""
   weight: 1
   abstract:
     en: |
@@ -55,9 +53,6 @@
     - Xuemin Lin
     - Zhihong Tian
   pdf: "https://www.vldb.org/pvldb/vol18/p1022-zhang.pdf"
-  code: ""
-  slides: ""
-  video: ""
   weight: 2
   abstract:
     en: |
@@ -89,8 +84,6 @@
     - Xuemin Lin
   pdf: "/sigmod2024.pdf"
   code: "https://github.com/nedchu/mags-release"
-  slides: ""
-  video: ""
   weight: 3
   abstract:
     en: |
@@ -123,9 +116,6 @@
     - Yinglong Xia
     - Chenyi Zhang
   pdf: "/tkde2024.pdf"
-  code: ""
-  slides: ""
-  video: ""
   weight: 4
   abstract:
     en: |
@@ -156,8 +146,6 @@
     - Zhihong Tian
   pdf: "/vldb2024.pdf"
   code: "https://github.com/mao-qiu/countering"
-  slides: ""
-  video: ""
   weight: 5
   abstract:
     en: |
@@ -188,7 +176,6 @@
     - Xuemin Lin
     - Ying Zhang
   pdf: "/icde2022.pdf"
-  code: ""
   slides: "https://docs.google.com/presentation/d/1CEB6MtuJJFjL7Ae34qzPttvFPOSUafvx/edit?usp=sharing&ouid=107357178732294610487&rtpof=true&sd=true"
   video: "https://drive.google.com/file/d/1_V_AJdRO1JrWIOJNFWiZw3mYfueMikC8/view?usp=sharing"
   weight: 6
@@ -219,7 +206,6 @@
     - Yinglong Xia
     - Chenyi Zhang
   pdf: "/icde2020.pdf"
-  code: ""
   slides: "https://docs.google.com/presentation/d/1m_gMVFTcHSY15ulR12di1TeVFiaygLoT/edit?usp=sharing&ouid=107357178732294610487&rtpof=true&sd=true"
   video: "https://drive.google.com/file/d/1HSv4qgL70WyJT30u9BzGiqpyer4l5rV0/view?usp=sharing"
   weight: 7

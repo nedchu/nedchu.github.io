@@ -43,6 +43,40 @@ html:not(.dark) .prose {
   --tw-prose-links: var(--link-text);
 }
 
+/* ---- 页头导航与命中区 ---- */
+/* 图标保持原尺寸，点击范围统一到 44px。导航当前页由 aria-current 驱动。 */
+.main-menu > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.main-menu nav a,
+.main-menu nav button,
+.mobile-header-row > a,
+.mobile-header-row > button,
+.mobile-header-row label[role="button"] {
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+.mobile-header-row {
+  gap: 0.75rem;
+}
+
+.mobile-header-row > a {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.main-menu nav a[aria-current="page"] {
+  color: var(--link-text);
+  text-decoration-line: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
 /* 论文列表页：按年份分组的单列档案式列表。
    Blowfish 会自动加载 assets/css/custom.css，这里的类不依赖 Tailwind 编译产物。 */
 
@@ -101,6 +135,12 @@ html.dark .pub-year-nav a {
 .pub-year-nav a:hover {
   color: var(--link-text);
   text-decoration: underline;
+}
+
+.pub-year-nav a,
+.pub-year-heading,
+.pub-venue {
+  font-variant-numeric: tabular-nums;
 }
 
 .pub-list {
@@ -189,15 +229,15 @@ html.dark .pub-venue {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 1.75rem; /* 非 token：操作标签的紧凑尺寸 */
-  padding: 0.15rem 0.65rem;
+  min-height: 2rem; /* 非 token：桌面操作标签的紧凑尺寸 */
+  padding: 0.25rem 0.75rem;
   border: 1px solid transparent;
   border-radius: 9999px;
   background: rgb(var(--color-neutral-100));
   font-family: inherit;
-  font-size: 0.78rem;
+  font-size: 0.85rem; /* {typography.meta} */
   font-weight: inherit;
-  line-height: 1.3;
+  line-height: 1.5;
   color: var(--link-text);
   box-shadow: 0 1px 2px rgba(13, 18, 51, 0.08); /* 非 token：参考页胶囊的轻阴影 */
   text-decoration: none;
@@ -269,8 +309,8 @@ html.dark .pub-toggle[data-copy-state="success"] {
   border-left: 2px solid var(--pill-border);
   border-radius: 0.25rem;
   background: rgb(var(--color-neutral-100)); /* 非 token：scheme 步进背景 */
-  font-size: 0.85rem; /* {typography.body-small} */
-  line-height: 1.6;
+  font-size: 0.85rem; /* {typography.meta} */
+  line-height: 1.5;
   color: rgb(var(--color-neutral-700)); /* 非 token：scheme 步进 */
 }
 
@@ -287,7 +327,8 @@ html.dark .pub-panel {
   border: 0;
   background: none;
   color: inherit;
-  font-size: 0.75rem; /* {typography.body-caption} */
+  font-family: var(--font-mono);
+  font-size: 0.8rem; /* {typography.code} */
   line-height: 1.55;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -319,8 +360,8 @@ html.dark .pub-panel {
 
   .pub-actions > a,
   .pub-toggle {
-    min-height: 2rem; /* 非 token：移动端触控尺寸 */
-    padding-inline: 0.55rem;
+    min-height: 2.75rem; /* 非 token：移动端触控尺寸 */
+    padding-inline: 0.75rem;
   }
 }
 
@@ -414,7 +455,7 @@ html.dark .home-role {
   margin-top: 1rem;
 }
 
-/* 图标 24px，命中区 44px（WCAG 2.5.8）；整体降透明度，hover 恢复 */
+/* 图标 24px，命中区 44px；用 muted 文字色弱化，hover 切到链接色。 */
 .home-links a {
   display: inline-flex;
   align-items: center;
@@ -422,12 +463,16 @@ html.dark .home-role {
   width: 44px;
   height: 44px;
   font-size: 1.5rem;
-  opacity: 0.6; /* 非 token：图标弱化 */
-  transition: opacity 0.15s ease;
+  color: rgb(var(--color-neutral-500)); /* {colors.text.muted-light} */
+  transition: color 0.15s ease; /* {motion.quick} */
+}
+
+html.dark .home-links a {
+  color: rgb(var(--color-neutral-400)); /* {colors.text.muted-dark} */
 }
 
 .home-links a:hover {
-  opacity: 1;
+  color: var(--link-text);
 }
 
 .home-photo {
@@ -516,6 +561,8 @@ html.dark .home-portrait {
   display: flex;
   align-items: center;
   width: 100%;
+  max-width: 56rem;
+  margin-inline: auto;
   min-height: min(34rem, calc(100vh - 10rem));
   padding: 4rem 0;
   overflow: hidden;
@@ -774,10 +821,12 @@ html.dark [tabindex]:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pub-actions > a,
-  .pub-toggle,
-  .home-links a {
-    transition: none;
+  body a,
+  body button,
+  .main-menu label[role="button"],
+  #mobile-menu-dialog,
+  #mobile-menu-dialog * {
+    transition: none !important;
   }
 }
 
