@@ -1,6 +1,8 @@
 {{/* 覆盖主题 partials/header/basic.html（v3.12.0 副本）。
-   唯一差异：header 左上角只显示作者英文名，不显示站点 title 里的中文名；
-   站点 title（浏览器标签/RSS）仍是 "Deming CHU, 储德明"。
+   站点差异：
+   - 左上角只显示作者英文名，不显示站点 title 里的中文名；
+     站点 title（浏览器标签/RSS）仍是 "Deming CHU, 储德明"；
+   - 底部脚本为当前页导航设置 aria-current="page"。
    升级主题后需要重新比对该文件。 */}}
 <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
   {{ if .Site.Params.Logo }}

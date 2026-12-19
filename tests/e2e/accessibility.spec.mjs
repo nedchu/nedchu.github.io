@@ -50,20 +50,77 @@ function expectNonOverlapping(targets) {
   }
 }
 
+async function collectTargets(locator) {
+  return locator.evaluateAll((elements) =>
+    elements
+      .filter((element) => {
+        const style = getComputedStyle(element);
+        const rect = element.getBoundingClientRect();
+        return (
+          style.display !== "none" &&
+          style.visibility !== "hidden" &&
+          rect.width > 0 &&
+          rect.height > 0
+        );
+      })
+      .map((element) => {
+        const rect = element.getBoundingClientRect();
+        return {
+          label:
+            element.getAttribute("aria-label") ||
+            element.innerText.trim().replace(/\s+/g, " "),
+          x: rect.x,
+          y: rect.y,
+          width: rect.width,
+          height: rect.height,
+        };
+      }),
+  );
+}
+
+function expectUsableTargets(targets) {
+  expect(targets.length).toBeGreaterThan(0);
+  for (const target of targets) {
+    expect(target.width, `${target.label} width`).toBeGreaterThanOrEqual(44);
+    expect(target.height, `${target.label} height`).toBeGreaterThanOrEqual(44);
+  }
+  expectNonOverlapping(targets);
+}
+
+async function expectNoHorizontalOverflow(page) {
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+}
+
+async function expectCurrentNavigation(page, href) {
+  const current = page.locator('.main-menu nav a[aria-current="page"]:visible');
+  await expect(current).toHaveCount(1);
+  await expect(current).toHaveAttribute("href", href);
+  await expect(current).toHaveCSS("text-decoration-line", "underline");
+  await expect(current).toHaveCSS("text-decoration-thickness", "3px");
+}
+
 test.describe("Accessibility regression", () => {
   test("marks the current page in both navigation layouts", async ({ page }) => {
     await page.goto("/publication/");
 
     const currentPapers = page.locator('.main-menu nav a[aria-current="page"]');
     await expect(currentPapers).toHaveCount(2);
-    await expect(
-      page.locator('.main-menu nav a[aria-current="page"]:visible'),
-    ).toHaveAttribute("href", "/publication/");
+    await expectCurrentNavigation(page, "/publication/");
 
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page
+      .locator('.mobile-header-row > label[for="mobile-menu-toggle"]')
+      .click();
+    await expect(page.locator("#mobile-menu-dialog")).toBeVisible();
+    await expectCurrentNavigation(page, "/publication/");
+
+    await page.setViewportSize({ width: 1440, height: 1000 });
     await page.goto("/");
-    await expect(
-      page.locator('.main-menu nav a[aria-current="page"]:visible'),
-    ).toHaveAttribute("href", "/");
+    await expectCurrentNavigation(page, "/");
   });
 
   test("includes the paper title in disclosure names", async ({
@@ -83,91 +140,44 @@ test.describe("Accessibility regression", () => {
     ).toBeVisible();
   });
 
-  for (const width of [390, 320]) {
-    test(`keeps touch targets and layout usable at ${width}px`, async ({
+  for (const scenario of [
+    { width: 390, path: "/publication/" },
+    { width: 320, path: "/publication/" },
+    { width: 320, path: "/en/" },
+    { width: 320, path: "/en/publication/" },
+  ]) {
+    test(`keeps touch targets and layout usable at ${scenario.width}px on ${scenario.path}`, async ({
       page,
     }) => {
+      const { width, path } = scenario;
       await page.setViewportSize({ width, height: 844 });
-      await page.goto("/publication/");
+      await page.goto(path);
 
-      const headerAndActions = await page.evaluate(() =>
-        [
-          ...document.querySelectorAll(
-            [
-              ".mobile-header-row > a",
-              "#appearance-switcher-mobile",
-              '.mobile-header-row > label[for="mobile-menu-toggle"]',
-              ".main-menu > a",
-              ".pub-actions > a",
-              ".pub-toggle",
-            ].join(","),
-          ),
-        ]
-          .filter((element) => {
-            const style = getComputedStyle(element);
-            const rect = element.getBoundingClientRect();
-            return style.visibility !== "hidden" && rect.width > 0 && rect.height > 0;
-          })
-          .map((element) => {
-            const rect = element.getBoundingClientRect();
-            return {
-              label:
-                element.getAttribute("aria-label") ||
-                element.innerText.trim().replace(/\s+/g, " "),
-              x: rect.x,
-              y: rect.y,
-              width: rect.width,
-              height: rect.height,
-            };
-          }),
-      );
-
-      for (const target of headerAndActions) {
-        expect(target.width, `${target.label} width`).toBeGreaterThanOrEqual(44);
-        expect(target.height, `${target.label} height`).toBeGreaterThanOrEqual(44);
-      }
-      expectNonOverlapping(headerAndActions);
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= window.innerWidth,
+      const headerAndActions = await collectTargets(
+        page.locator(
+          [
+            ".mobile-header-row > a",
+            "#appearance-switcher-mobile",
+            '.mobile-header-row > label[for="mobile-menu-toggle"]',
+            ".main-menu > a",
+            ".pub-actions > a",
+            ".pub-toggle",
+          ].join(","),
         ),
-      ).toBe(true);
+      );
+      expectUsableTargets(headerAndActions);
+      await expectNoHorizontalOverflow(page);
 
+      const dialog = page.locator("#mobile-menu-dialog");
       await page
         .locator('.mobile-header-row > label[for="mobile-menu-toggle"]')
         .click();
-      const menuTargets = await page
-        .locator("#mobile-menu-dialog nav a, #mobile-menu-dialog label[role=button]")
-        .evaluateAll((elements) =>
-          elements
-            .filter((element) => {
-              const rect = element.getBoundingClientRect();
-              return rect.width > 0 && rect.height > 0;
-            })
-            .map((element) => {
-              const rect = element.getBoundingClientRect();
-              return {
-                label:
-                  element.getAttribute("aria-label") ||
-                  element.innerText.trim().replace(/\s+/g, " "),
-                x: rect.x,
-                y: rect.y,
-                width: rect.width,
-                height: rect.height,
-              };
-            }),
-        );
-
-      for (const target of menuTargets) {
-        expect(target.width).toBeGreaterThanOrEqual(44);
-        expect(target.height).toBeGreaterThanOrEqual(44);
-      }
-      expectNonOverlapping(menuTargets);
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= window.innerWidth,
-        ),
-      ).toBe(true);
+      await expect(dialog).toBeVisible();
+      const menuTargets = await collectTargets(
+        dialog.locator("nav a, label[role=button]"),
+      );
+      expectUsableTargets(menuTargets);
+      await expectNoHorizontalOverflow(page);
     });
   }
 
@@ -199,42 +209,6 @@ test.describe("Accessibility regression", () => {
       expect(metrics.lines).toBe(1);
       expect(metrics.width).toBeGreaterThanOrEqual(44);
       expect(metrics.height).toBeGreaterThanOrEqual(44);
-
-      const headerTargets = await page.evaluate(() =>
-        [
-          ...document.querySelectorAll(
-            [
-              ".mobile-header-row > a",
-              "#appearance-switcher-mobile",
-              '.mobile-header-row > label[for="mobile-menu-toggle"]',
-              ".main-menu > a",
-            ].join(","),
-          ),
-        ]
-          .filter((element) => {
-            const rect = element.getBoundingClientRect();
-            return rect.width > 0 && rect.height > 0;
-          })
-          .map((element) => {
-            const rect = element.getBoundingClientRect();
-            return {
-              label:
-                element.getAttribute("aria-label") ||
-                element.innerText.trim().replace(/\s+/g, " "),
-              x: rect.x,
-              y: rect.y,
-              width: rect.width,
-              height: rect.height,
-            };
-          }),
-      );
-
-      expectNonOverlapping(headerTargets);
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= window.innerWidth,
-        ),
-      ).toBe(true);
     }
   });
 
@@ -273,11 +247,7 @@ test.describe("Accessibility regression", () => {
     expect(errorColumnLeft).toBeCloseTo(homeColumnLeft, 0);
 
     await page.setViewportSize({ width: 320, height: 844 });
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= window.innerWidth,
-      ),
-    ).toBe(true);
+    await expectNoHorizontalOverflow(page);
   });
 
   test("uses social icon colors with sufficient contrast in both modes", async ({

@@ -69,12 +69,9 @@
       panel.hidden = !panel.hidden;
       toggle.setAttribute("aria-expanded", String(!panel.hidden));
 
-      if (opening) {
-        var entry = toggle.closest(".pub-entry");
-        var siblings = entry
-          ? entry.querySelectorAll("[data-pub-toggle]")
-          : [];
-        siblings.forEach(function (sibling) {
+      var entry = toggle.closest(".pub-entry");
+      if (opening && entry) {
+        entry.querySelectorAll("[data-pub-toggle]").forEach(function (sibling) {
           if (sibling === toggle) return;
           var siblingPanel = document.getElementById(
             sibling.getAttribute("aria-controls") || "",
